@@ -1,0 +1,8 @@
+Model,Accuracy,Macro-F1,Neutral-F1
+Char TF-IDF + LR + Real Reviews,0.881,0.674,0.246
+Char TF-IDF + SVM,0.905,0.657,0.164
+Char TF-IDF + LR,0.884,0.656,0.191
+MARBERT Fine-tuned (pooled OOF),0.928,0.639,0.047
+MARBERT Embeddings + LR,0.874,0.633,0.122
+Word TF-IDF + LR,0.872,0.614,0.098
+MiniLM + LR,0.833,0.613,0.148
