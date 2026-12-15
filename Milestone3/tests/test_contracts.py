@@ -106,10 +106,6 @@ class ContractTest(unittest.TestCase):
 
     def test_public_stubs_are_not_implemented(self) -> None:
         with self.assertRaises(NotImplementedError):
-            sentiment.predict_sentiment("good")
-        with self.assertRaises(NotImplementedError):
-            sentiment.predict_batch(["good"])
-        with self.assertRaises(NotImplementedError):
             recommendation.recommend_restaurants("Fifth Settlement")
         with self.assertRaises(NotImplementedError):
             chatbot.process_message(

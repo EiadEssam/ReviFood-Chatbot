@@ -1,0 +1,13 @@
+Milestone3/sentiment/final_models/*
+!Milestone3/sentiment/final_models/deployment_policy.json
+
+# Python environment and cache
+__pycache__/
+*.pyc
+.venv/
+
+# Sentiment runtime artifacts
+Milestone3/sentiment/export_state.sqlite*
+Milestone3/sentiment/export_smoke/
+Milestone3/sentiment/sentiment_failures.csv
+*.pt

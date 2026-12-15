@@ -1,0 +1,31 @@
+{
+  "model_version": "revifood-sentiment-v1",
+  "selected_experiment": "E9d",
+  "language_routing": {
+    "ar": "MARBERT",
+    "default": "XLM-R"
+  },
+  "verification_model": "TF-IDF",
+  "confidence_threshold": 0.97,
+  "require_model_agreement": true,
+  "confidence_calibrated": false,
+  "accepted_labels": [
+    "positive",
+    "negative"
+  ],
+  "exclude_neutral_from_ranking": true,
+  "exclude_uncertain_from_ranking": true,
+  "on_model_failure": "exclude_sentiment_signal",
+  "on_insufficient_reviews": "original_rating",
+  "development_metrics": {
+    "accepted_accuracy": 0.9717,
+    "coverage": 0.866,
+    "positive_precision": 0.9859,
+    "negative_precision": 0.9342,
+    "neutral_leakage_rate": 0.4231,
+    "accepted_reviews": 1765,
+    "total_reviews": 2038
+  },
+  "evaluation_type": "exploratory_oof",
+  "independent_policy_validation": false
+}
