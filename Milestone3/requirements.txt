@@ -1,0 +1,2 @@
+# Milestone 3 foundation uses only the Python standard library.
+# No third-party runtime or test dependencies are required.
