@@ -120,3 +120,67 @@ The exporter supports checkpoint-based resumption.
   not replace original ratings.
 - Full integration requires agreement with the
   database, ranking and chatbot team members.
+
+## E10 - Final Architecture Evaluation
+
+Evaluation of the deployed E9d architecture on the
+previous held-out dataset of 377 reviews.
+
+### Results
+
+| Metric | E7d | E9d |
+|---|---:|---:|
+| Accepted Accuracy | 88.33% | 94.70% |
+| Selective Binary Macro F1 | 90.77% | 95.16% |
+| Coverage | 100.00% | 85.15% |
+| Overall Accuracy | 88.33% | 80.64% |
+| Overall Three-Class Macro F1 | 64.32% | 59.62% |
+| Positive Precision | 96.58% | 99.04% |
+| Negative Precision | 80.15% | 86.73% |
+| Neutral Leakage | 91.30% | 39.13% |
+| Incorrect Accepted Predictions | 44 | 17 |
+
+### E9d Final Results
+
+- Total test reviews: 377
+- Accepted predictions: 321
+- Correct accepted predictions: 304
+- Incorrect accepted predictions: 17
+- Excluded predictions: 56
+- Reduction in accepted errors: 61.36%
+- Reduction in neutral leakage: 57.14%
+
+### Language Performance
+
+- Arabic accepted accuracy: 97.83%
+- English accepted accuracy: 90.08%
+- Arabic coverage: 88.46%
+- English coverage: 80.86%
+
+### Evaluation Limitations
+
+- Retrospective evaluation on the previous held-out set.
+- Stored predictions were evaluated without fresh inference.
+- Ground truth is based on weak star-rating labels.
+- The reliability policy was selected after observing
+  the previous held-out results.
+- Confidence scores are not calibrated.
+- Model agreement cannot be independently verified
+  from the exported CSV alone.
+- Neutral classification remains a limitation.
+- Sentiment accuracy is not overall chatbot accuracy.
+
+### Reproduce Evaluation
+
+Install pandas==2.2.3 in addition to the existing dependencies.
+
+Required files:
+- held_out_test.csv
+- sentiment_predictions.csv
+- evaluate_e10.py
+
+Run from the repository root:
+
+python Milestone3/sentiment/evaluate_e10.py
+
+Detailed results: e10_metrics.json

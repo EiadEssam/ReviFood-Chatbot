@@ -9,3 +9,4 @@ sentencepiece==0.2.1
 protobuf==7.36.1
 safetensors==0.5.3
 joblib==1.6.0
+pandas==2.2.3
