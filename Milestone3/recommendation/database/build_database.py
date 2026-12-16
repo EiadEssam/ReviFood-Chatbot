@@ -144,6 +144,17 @@ LABEL_SOURCES = (
 )
 
 
+# Sentiment predictions from the sentiment module (Yassin). One file per model
+# version; rows are joined to reviews by review_id AND place_id. Only
+# predictions with a valid label are stored; weak labels and stars are never
+# touched. Which predictions count for ranking is decided in ranking.py.
+PREDICTION_SOURCES = (
+    Source("sentiment_predictions_v1", "Milestone3/sentiment/sentiment_predictions.csv", False,
+           "Sentiment module predictions (MARBERT / XLM-R with TF-IDF check, E9d gate)"),
+)
+PREDICTION_LABELS = frozenset({"negative", "neutral", "positive"})
+
+
 # --------------------------------------------------------------------------
 # Value helpers
 # --------------------------------------------------------------------------
@@ -234,6 +245,11 @@ def sha256_of(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1 << 20), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _file_date(path: Path) -> str:
+    from datetime import datetime, timezone
+    return datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def read_json_list(path: Path) -> list[dict[str, Any]]:
@@ -710,6 +726,62 @@ class DatabaseBuilder:
             yield (row["reviewId"], row["suggested_sentiment"].strip(), "ai_assisted", None,
                    clean_value(row.get("annotation_source")))
 
+    def load_predictions(self) -> None:
+        """Import sentiment predictions, matched on review_id and place_id."""
+        review_place = dict(self.db.execute("SELECT review_id, place_id FROM reviews"))
+        for source in PREDICTION_SOURCES:
+            path = self._path(source)
+            if path is None:
+                continue
+            result = SourceResult(source)
+            self._register_placeholder(source)
+            # File date, not the clock: rebuilding from the same file gives the same database.
+            imported_at = _file_date(path)
+            counts = {"not_in_db": 0, "removed_place": 0, "place_mismatch": 0,
+                      "bad_label": 0, "bad_uncertain": 0, "duplicate": 0}
+            for row in read_csv_rows(path):
+                result.rows_read += 1
+                review_id, place_id = clean_value(row.get("review_id")), clean_value(row.get("place_id"))
+                label = (clean_value(row.get("sentiment_label")) or "").strip().lower()
+                uncertain = to_bool_int(row.get("is_uncertain"))
+                reason = None
+                if review_id not in review_place:
+                    reason = "removed_place" if place_id in self.removed_places else "not_in_db"
+                elif review_place[review_id] != place_id:
+                    reason = "place_mismatch"
+                elif label not in PREDICTION_LABELS:
+                    reason = "bad_label"
+                elif uncertain is None:
+                    reason = "bad_uncertain"
+                if reason is None:
+                    inserted = self._insert("sentiment_predictions", {
+                        "review_id": review_id, "place_id": place_id, "sentiment_label": label,
+                        "confidence": to_float(row.get("confidence")), "is_uncertain": uncertain,
+                        "p_negative": to_float(row.get("p_negative")),
+                        "p_neutral": to_float(row.get("p_neutral")),
+                        "p_positive": to_float(row.get("p_positive")),
+                        "model_version": clean_value(row.get("model_version")) or source.key,
+                        "imported_at": imported_at,
+                    })
+                    if inserted:
+                        result.rows_inserted += 1
+                        continue
+                    reason = "duplicate"
+                counts[reason] += 1
+                result.rows_skipped += 1
+            labels = {
+                "not_in_db": "review_id not in the reviews table",
+                "removed_place": "their place is not a restaurant (removed)",
+                "place_mismatch": "place_id differs from the review's place",
+                "bad_label": "unknown sentiment_label",
+                "bad_uncertain": "is_uncertain is not 0/1",
+                "duplicate": "review_id + model_version already stored",
+            }
+            for key, n in counts.items():
+                if n:
+                    result.notes.append(f"{n} skipped: {labels[key]}")
+            self._finish(result, path)
+
     # -- checks ------------------------------------------------------------
     def check(self) -> dict[str, Any]:
         q = lambda sql: self.db.execute(sql).fetchone()[0]
@@ -735,6 +807,9 @@ class DatabaseBuilder:
             "restaurants_with_reviews": q("SELECT COUNT(DISTINCT place_id) FROM reviews"),
             "restaurants_with_text_reviews": q("SELECT COUNT(DISTINCT place_id) FROM reviews WHERE has_text = 1"),
             "review_labels": q("SELECT COUNT(*) FROM review_labels"),
+            "sentiment_predictions": q("SELECT COUNT(*) FROM sentiment_predictions"),
+            "trusted_predictions": q("SELECT COUNT(*) FROM sentiment_predictions WHERE is_uncertain = 0"
+                                     " AND sentiment_label IN ('positive', 'negative')"),
             "foreign_key_problems": len(problems),
         }
         if problems:
@@ -766,6 +841,7 @@ def build_database(root: Path = REPO_ROOT, out: Path = DEFAULT_DB_PATH,
             builder.load_reviews()
             builder.attach_milestone1_processing()
             builder.load_labels()
+            builder.load_predictions()
         summary = builder.check()
         connection.execute("VACUUM")
     except BaseException:

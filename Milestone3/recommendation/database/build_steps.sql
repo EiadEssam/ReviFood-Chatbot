@@ -306,7 +306,9 @@ VACUUM;
 -- cuisine taxonomy (cuisine_id, cuisine_evidence, the cuisines table) are not
 -- done here: they are done in Python (database/locations.py and
 -- database/cuisines.py) by the official build. In this SQL-only database
--- those columns stay NULL and the cuisines table stays empty.
+-- those columns stay NULL and the cuisines table stays empty. The sentiment
+-- predictions (sentiment_predictions table) are also imported by the Python
+-- build only, so recommendations should always use the Python-built file.
 -- ---------------------------------------------------------------------
 
 

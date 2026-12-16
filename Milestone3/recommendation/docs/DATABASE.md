@@ -44,8 +44,9 @@ python -m unittest discover -s Milestone3/recommendation/tests -t . -v
 | `final_development.csv` | AI-assisted labels | 356 annotated | 356 |
 | `Milestone2/neutral_train_only_candidates.csv` | AI-assisted labels | 83 | 61 (22 reviews are not in the database) |
 | `Milestone3/recommendation/data/city_corrections.csv` | manual city corrections (`city_clean`) | 673 | only filled rows |
+| `Milestone3/sentiment/sentiment_predictions.csv` | sentiment model predictions (`revifood-sentiment-v1`) | 4,487 | 4,470 (17 belong to removed places) |
 
-Result: **673 restaurants (536 recommendable), 8,132 reviews** (4,906 with text, 3,226 star rating only), **589 extra labels**, 0 duplicate IDs, 0 reviews without a restaurant.
+Result: **673 restaurants (536 recommendable), 8,132 reviews** (4,906 with text, 3,226 star rating only), **589 extra labels**, **4,470 sentiment predictions** (3,867 trusted), 0 duplicate IDs, 0 reviews without a restaurant.
 
 ## Cleaning rules (team decision, 2026-12-15)
 
@@ -77,9 +78,11 @@ The first two review files and the first two restaurant files are required; the 
 | `restaurants` | Google Maps place | `place_id` | Facts the chatbot may show: name, category, address, coordinates, Google rating and rating count, star distribution, price, phone, Maps link, opening hours, closed flags |
 | `reviews` | Google review | `review_id` | Stars, date, raw text, owner reply, Google sub-ratings (Food / Service / Atmosphere), processed text and Milestone 1 split |
 | `review_labels` | label from a non-star source | (`review_id`, `label_source`) | Human and AI-assisted sentiment labels, each tagged with its type and source |
-| `sentiment_predictions` | model prediction | (`review_id`, `model_version`) | Empty until the sentiment module delivers predictions |
+| `sentiment_predictions` | model prediction | (`review_id`, `model_version`) | Predictions from the sentiment module: label, confidence, `is_uncertain`, model version |
 | `cuisines` | supported cuisine | `cuisine_id` | The cuisine list: English and Arabic display names and the raw Google categories mapped to each |
 | `source_files` | source file read | `source_key` | What was read, how many rows were kept or skipped, and a SHA-256 fingerprint of the exact file |
+
+The view `restaurant_sentiment` counts, per restaurant and model version, the *trusted* predictions (positive or negative with `is_uncertain = 0`) and the excluded ones (neutral or uncertain). The ranking reads it (see `RECOMMENDATION.md`).
 
 `restaurants` also carries the cleaning columns `is_recommendable`, `exclusion_reason` and `city_clean` (see Cleaning rules). `restaurants.location_id` and `location_evidence` are filled by location resolution (`database/locations.py`, see `LOCATION_RESOLUTION.md`). `restaurants.cuisine_id` and `cuisine_evidence` are filled by the cuisine taxonomy (`database/cuisines.py`, see `CUISINE_TAXONOMY.md`), and the `cuisines` table holds the 19 supported cuisines.
 
@@ -94,11 +97,13 @@ The first two review files and the first two restaurant files are required; the 
    - `weak_label`: derived from stars for every review with one rule (1-2 negative, 3 neutral, 4-5 positive);
    - `review_labels`: labels read from text, each marked `human` or `ai_assisted`;
    - `sentiment_predictions`: model outputs, each with its model version.
-6. **No reviewer identity is stored.** Reviewer names, IDs, profile links, photos and review links are dropped.
+6. **Predictions are joined on `review_id` and `place_id`.** A prediction is stored only when its review is in the database and belongs to the same place, its label is negative / neutral / positive, and `is_uncertain` is 0 or 1. Anything else is skipped and counted in `source_files.notes`. Predictions never change stars, weak labels or text labels.
+7. **No reviewer identity is stored.** Reviewer names, IDs, profile links, photos and review links are dropped.
 
 ## Known gaps
 
 - **Only 307 of 673 restaurants have reviews in the database** (305 with written reviews). The review collections targeted a subset of restaurants; the others can be ranked only by their Google rating and rating count.
 - **The enrichment brings written reviews only.** Its 331 rating-only reviews and 261 reviews of 3 held-out test restaurants were removed by the sentiment pipeline before `enrichment_cleaned.csv` was written, so they are not here. Adding the raw enrichment exports would bring them in.
 - **42 restaurants have no Google rating** (`total_score` and `reviews_count` are NULL); they are not recommendable.
+- **Not every written review has a prediction.** The sentiment module scored the 4,487 usable reviews; 436 written reviews marked unusable or duplicate in Milestone 1 have none. 299 of the 536 recommendable restaurants have at least one trusted prediction, 283 have at least 3.
 - **AI-assisted labels are not human labels.** In `final_development.csv` the `human_label` column holds annotations marked `annotation_provenance = ai_assisted`; they are stored as `ai_assisted`.

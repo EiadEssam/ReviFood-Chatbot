@@ -128,6 +128,20 @@ class BuildDatabaseTests(unittest.TestCase):
             {"place_id": PLACE_B, "title": "Grill B", "cuisine_manual": "grills"},
             {"place_id": PLACE_FEW, "title": "New Spot", "cuisine_manual": "Grills & BBQ"},  # display name, invalid
         ])
+        _write_csv(r / "Milestone3" / "sentiment" / "sentiment_predictions.csv", [
+            {"review_id": "R1", "place_id": PLACE_A, "sentiment_label": "positive",
+             "confidence": "0.99", "is_uncertain": "0", "model_version": "v1"},
+            {"review_id": "R3", "place_id": PLACE_B, "sentiment_label": "negative",
+             "confidence": "0.80", "is_uncertain": "1", "model_version": "v1"},
+            {"review_id": "E1", "place_id": PLACE_A, "sentiment_label": "negative",   # wrong place
+             "confidence": "0.99", "is_uncertain": "0", "model_version": "v1"},
+            {"review_id": "G1", "place_id": PLACE_GAS, "sentiment_label": "positive",  # removed place
+             "confidence": "0.99", "is_uncertain": "0", "model_version": "v1"},
+            {"review_id": "C1", "place_id": PLACE_COURT, "sentiment_label": "mixed",   # unknown label
+             "confidence": "0.99", "is_uncertain": "0", "model_version": "v1"},
+            {"review_id": "R1", "place_id": PLACE_A, "sentiment_label": "negative",    # duplicate
+             "confidence": "0.99", "is_uncertain": "0", "model_version": "v1"},
+        ])
         self.db_path = r / "out" / "test.db"
         self.result = bd.build_database(r, self.db_path, verbose=False)
         self.db = sqlite3.connect(self.db_path)
@@ -248,6 +262,25 @@ class BuildDatabaseTests(unittest.TestCase):
 
     def test_optional_sources_missing_is_a_warning(self):
         self.assertTrue(any("final_development.csv" in w for w in self.result["warnings"]))
+
+    def test_predictions_imported_by_review_and_place(self):
+        rows = self.db.execute("SELECT review_id, place_id, sentiment_label, is_uncertain,"
+                               " model_version FROM sentiment_predictions ORDER BY review_id").fetchall()
+        self.assertEqual(rows, [("R1", PLACE_A, "positive", 0, "v1"),
+                                ("R3", PLACE_B, "negative", 1, "v1")])
+        read, inserted, skipped = self.result["sources"]["sentiment_predictions_v1"]
+        self.assertEqual((read, inserted, skipped), (6, 2, 4))
+
+    def test_prediction_never_changes_stars_or_weak_label(self):
+        self.assertEqual(self.one("SELECT original_rating, weak_label FROM reviews WHERE review_id = 'R3'"),
+                         (1, "negative"))
+
+    def test_restaurant_sentiment_counts_trusted_only(self):
+        self.assertEqual(self.one("SELECT trusted_positive, trusted_negative, trusted_reviews,"
+                                  " excluded_predictions FROM restaurant_sentiment WHERE place_id = ?",
+                                  PLACE_A), (1, 0, 1, 0))
+        self.assertEqual(self.one("SELECT trusted_reviews, excluded_predictions FROM restaurant_sentiment"
+                                  " WHERE place_id = ?", PLACE_B), (0, 1))
 
     def test_rebuild_is_identical(self):
         second = self.root / "out" / "second.db"

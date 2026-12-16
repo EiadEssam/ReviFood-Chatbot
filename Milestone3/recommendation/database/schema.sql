@@ -140,3 +140,18 @@ CREATE INDEX idx_restaurants_location ON restaurants(location_id);
 CREATE INDEX idx_restaurants_cuisine ON restaurants(cuisine_id);
 CREATE INDEX idx_restaurants_recommendable ON restaurants(is_recommendable);
 CREATE INDEX idx_predictions_place ON sentiment_predictions(place_id);
+
+-- Per restaurant and model version: the predictions the ranking may use.
+-- Trusted = positive or negative with is_uncertain = 0 (sentiment team rule);
+-- neutral and uncertain predictions are counted but never used for ranking.
+CREATE VIEW restaurant_sentiment AS
+SELECT
+    place_id,
+    model_version,
+    SUM(is_uncertain = 0 AND sentiment_label = 'positive') AS trusted_positive,
+    SUM(is_uncertain = 0 AND sentiment_label = 'negative') AS trusted_negative,
+    SUM(is_uncertain = 0 AND sentiment_label IN ('positive', 'negative')) AS trusted_reviews,
+    SUM(NOT (is_uncertain = 0 AND sentiment_label IN ('positive', 'negative'))) AS excluded_predictions,
+    COUNT(*) AS predictions
+FROM sentiment_predictions
+GROUP BY place_id, model_version;

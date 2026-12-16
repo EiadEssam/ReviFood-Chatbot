@@ -106,8 +106,6 @@ class ContractTest(unittest.TestCase):
 
     def test_public_stubs_are_not_implemented(self) -> None:
         with self.assertRaises(NotImplementedError):
-            recommendation.recommend_restaurants("Fifth Settlement")
-        with self.assertRaises(NotImplementedError):
             chatbot.process_message(
                 "best pizza", MOCK_CONVERSATION_STATE
             )
