@@ -1,2 +1,12 @@
-# Milestone 3 foundation uses only the Python standard library.
-# No third-party runtime or test dependencies are required.
+# Milestone 3 sentiment and experiment dependencies.
+emoji==2.2.0
+numpy==2.2.6
+scikit-learn==1.6.1
+scipy==1.15.3
+torch==2.7.1
+transformers==4.48.3
+sentencepiece==0.2.1
+protobuf==7.36.1
+safetensors==0.5.3
+joblib==1.6.0
+pandas==2.2.3
