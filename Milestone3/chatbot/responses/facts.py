@@ -66,6 +66,7 @@ class Facts:
     unknown_name: str | None = None  # said once, when the lookup has just failed
     alternative_to: str | None = None  # later turns of the same fallback
     narrower: str | None = None  # "Koshary", filed inside the wider cuisine
+    name_matched_food: bool = False
     other_area: bool = False
     further_down: bool = False  # these rank below restaurants already shown
     total: int | None = None  # all matches, when only some are listed

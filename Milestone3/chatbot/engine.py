@@ -31,6 +31,7 @@ from .evidence import EvidenceReader, PlaceProfile, RankFacts, filter_reviews, r
 from .nlu.context import contextualize, wants_any_cuisine
 from .nlu.cues import Cues, read_cues
 from .nlu.lexicon import BOTH, COMPARE, FILLERS
+from .nlu.koshary_scope import name_matches, requested
 from .nlu.matcher import PhraseMatcher
 from .nlu.rules import rejected_cuisines
 from .nlu.text import detect_language, tokenize
@@ -355,6 +356,17 @@ class ChatbotEngine:
 
     def _recommend(self, turn: _Turn, unknown_name: str | None = None) -> _Outcome:
         nlu, memory = turn.nlu, turn.memory
+        # Narrow only an explicit Egyptian/koshary recommendation, or its follow-up.
+        explicit_koshary = requested(turn.message)
+        explicit_food = bool(self.catalog.cuisine_spans(turn.message))
+        koshary_only = (
+            nlu.cuisine_id == "egyptian"
+            and not turn.cues.any_cuisine and "egyptian" not in turn.cues.rejects
+            and (explicit_koshary or (
+                memory.koshary_only and not explicit_food and not unknown_name
+                and (turn.cues.more or turn.state.pending_intent is IntentName.RECOMMEND)
+            ))
+        )
         keep: dict[str, str | None] = {}
         if nlu.location_id:
             keep["current_location_id"] = nlu.location_id
@@ -369,6 +381,7 @@ class ChatbotEngine:
             any_cuisine=nlu.cuisine_id is None and (wants_any or memory.any_cuisine),
             candidates=(),
             alternative_to=unknown_name or memory.alternative_to,
+            koshary_only=koshary_only,
         )
         turn = replace(turn, memory=memory)
 
@@ -380,6 +393,7 @@ class ChatbotEngine:
         same_search = (
             nlu.location_id == turn.state.current_location_id
             and nlu.cuisine_id == turn.state.current_cuisine_id
+            and koshary_only == read_memory(turn.state).koshary_only
         )
         skip = set(memory.shown_ids) if turn.cues.more and same_search else set()
         wanted = nlu.top_k or DEFAULT_TOP_K
@@ -387,7 +401,7 @@ class ChatbotEngine:
         # was already shown. The engine's order is kept untouched.
         result = self._service.recommend_restaurants(
             nlu.location_id, nlu.cuisine_id,
-            _MAX_FETCH if memory.avoid else min(wanted + len(skip), _MAX_FETCH),
+            _MAX_FETCH if memory.avoid or koshary_only else min(wanted + len(skip), _MAX_FETCH),
         )  # fmt: skip
         if result.status is not ResponseStatus.SUCCESS:
             return replace(self._failed_search(turn, result), state_changes=keep)
@@ -397,11 +411,13 @@ class ChatbotEngine:
             for i in result.items
             if i.restaurant.place_id not in skip
             and i.restaurant.cuisine_id not in memory.avoid
+            and (not koshary_only or name_matches(i.restaurant.title))
         )
         items = items[:wanted]
         scope = {
             "location": self._location_name(turn),
-            "cuisine": self._cuisine_name(turn),
+            "cuisine": ("كشري" if turn.language == "ar" else "Koshary") if koshary_only else self._cuisine_name(turn),
+            "name_matched_food": koshary_only,
             "unknown_name": unknown_name,
             "alternative_to": memory.alternative_to,
         }
@@ -410,7 +426,7 @@ class ChatbotEngine:
             areas = tuple(
                 self.catalog.location_label(i, turn.language)
                 for i in (self.catalog.areas_serving(nlu.cuisine_id) if nlu.cuisine_id else ())
-                if i != nlu.location_id
+                if i != nlu.location_id and not koshary_only
             )
             kind = ReplyKind.NO_MORE if skip else ReplyKind.NO_MATCH
             return replace(
@@ -424,12 +440,12 @@ class ChatbotEngine:
         ranks = self._ranks(nlu.location_id, nlu.cuisine_id)
         profiles = tuple(
             self._profile(i.restaurant, turn.language, ranks.get(i.restaurant.place_id),
-                          scope["cuisine"])
+                          self._cuisine_name(turn))
             for i in items
         )  # fmt: skip
         narrower = (
             self.catalog.narrower_food(turn.message, nlu.cuisine_id, turn.language)
-            if nlu.cuisine_id
+            if nlu.cuisine_id and not koshary_only
             else None
         )
         memory = replace(
@@ -592,7 +608,7 @@ class ChatbotEngine:
         )  # fmt: skip
         memory = replace(
             turn.memory, any_cuisine=False, shown_ids=(), focus=None, last_results=(),
-            aspects=(), review_filter=None,
+            aspects=(), review_filter=None, koshary_only=False,
         )  # fmt: skip
         outcome = self._recommend(replace(turn, nlu=nlu, memory=memory), unknown_name=name)
         error = ErrorDetail(ErrorCode.PLACE_NOT_FOUND, "No restaurant matches this name",

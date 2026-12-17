@@ -42,6 +42,7 @@ class Memory:
     compare_queue: tuple[str, ...] = ()  # names still to be looked up
     avoid: tuple[str, ...] = ()  # cuisines ruled out: "anything but pizza"
     alternative_to: str | None = None  # unknown restaurant we are replacing
+    koshary_only: bool = False  # narrow food request, not a new cuisine ID
 
     def dump(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False)

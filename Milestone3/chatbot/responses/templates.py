@@ -228,9 +228,15 @@ class TemplateResponder:
                 f"\nOur data files {f.narrower} under {f.cuisine}, so not every result "
                 f"is necessarily {f.narrower}.",
             )
+        if f.name_matched_food:
+            text += _pick(f, "\nالنتائج مطابقة بالاسم في الداتا، مش تأكيد للمنيو الحالي.",
+                          "\nMatches are based on restaurant names in our data, not verified menus.")
         return text + self._filters_note(f)
 
     def _no_match(self, f: Facts) -> str:
+        if f.name_matched_food:
+            return _pick(f, f"ملقتش مطاعم كشري بالاسم{self._area(f)} في الداتا. تحب مطاعم مصري عامة أو منطقة تانية؟",
+                         f"No restaurant names match Koshary{(' in ' + f.location) if f.location else ''} in our data. Try Egyptian restaurants or another area?")
         text = self._unknown_lead(f) + _pick(
             f,
             f"مفيش في الداتا عندنا مطاعم{self._scope(f)}. ده مش معناه إنها مش موجودة في الحقيقة.",
@@ -246,6 +252,9 @@ class TemplateResponder:
         return text + _pick(f, " نوسع البحث؟", " Widen the search?")
 
     def _no_more(self, f: Facts) -> str:
+        if f.name_matched_food:
+            return _pick(f, "مفيش مطاعم كشري إضافية مطابقة بالاسم في نتائج البحث. تحب توسع البحث؟",
+                         "No more name-matched Koshary restaurants in these search results. Widen the search?")
         what = f"مطاعم {f.cuisine}" if f.cuisine else "المطاعم"
         return _pick(
             f,
