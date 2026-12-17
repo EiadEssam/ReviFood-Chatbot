@@ -8,6 +8,7 @@ to load simply reveals the illustration underneath.
 from __future__ import annotations
 
 from urllib.parse import quote
+import re
 
 LIME, ORANGE, CREAM, DARK = "#D7FA52", "#FF774C", "#F7F6EE", "#111210"
 
@@ -75,6 +76,16 @@ _DRAWINGS: dict[str, str] = {
     + _shape("M26 48c10 10 58 10 68 0l-8 60H34z", ORANGE) + _dot(60, 80, 9, CREAM),
 }  # fmt: skip
 
+# Koshary is a visual category only, not a new database cuisine.
+_DRAWINGS["koshary"] = (
+    _shape("M16 57h88c-3 29-18 46-44 46S19 86 16 57z", CREAM)
+    + _shape("M18 57c2-27 82-27 84 0z", "#bd8451")
+    + _stroke("M29 53q8-13 18 0t18 0t18 0", "#f5d7a0", 5)
+    + _stroke("M35 42q9-8 18 0t18 0t16 0", "#a44831", 5)
+    + "".join(_dot(x,y,3,c) for x,y,c in [(28,49,"#6d402a"),(40,56,"#6d402a"),(54,48,"#ead8a5"),(65,56,"#6d402a"),(78,48,"#ead8a5"),(91,54,"#6d402a")])
+    + _stroke("M46 32q7-13 14 0m5-4q7-13 14 0", "#e8b35d", 4)
+)
+
 _BY_CUISINE = {
     "egyptian": "bowl", "grills": "grills", "seafood": "fish", "levantine": "plate",
     "middle_eastern": "plate", "shawarma": "wrap", "pizza": "pizza", "burgers": "burger",
@@ -85,14 +96,25 @@ _BY_CUISINE = {
 }  # fmt: skip
 
 
-def art_class(cuisine_id: str | None) -> str:
+def art_class(cuisine_id: str | None, title: str = "") -> str:
+    if re.search(r"كشر[يى]|\b(?:koshary|koshari|koshery|kushari)\b", title.casefold()):
+        return "rv-art-koshary"
     return f"rv-art-{_BY_CUISINE.get(cuisine_id or '', 'plate')}"
 
 
 def art_css() -> str:
     rules = []
     for name, body in _DRAWINGS.items():
-        svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">{body}</svg>'
+        svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">'
+            '<defs><radialGradient id="bg"><stop stop-color="#454b32"/>'
+            '<stop offset="1" stop-color="#20231b"/></radialGradient></defs>'
+            '<rect width="200" height="200" rx="18" fill="url(#bg)"/>'
+            '<circle cx="100" cy="100" r="80" fill="none" stroke="#d7fa52" stroke-opacity=".14"/>'
+            '<circle cx="100" cy="100" r="70" fill="#141710" fill-opacity=".35"/>'
+            '<path d="M16 24h18M25 15v18M166 168h18M175 159v18" stroke="#d7fa52" stroke-opacity=".5" stroke-width="2"/>'
+            f'<g transform="translate(27 27) scale(1.22)">{body}</g></svg>'
+        )
         rules.append(
             f'.stApp .rv-art-{name}{{background-image:url("data:image/svg+xml,{quote(svg)}")}}'
         )

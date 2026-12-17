@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap");
 :root {
   --bg: #111210;
   --lime: #d7fa52;
@@ -143,3 +142,46 @@
   .stApp .rv-brand { gap: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .stApp * { transition: none !important; animation: none !important; } }
+
+/* UI polish: local typefaces and illustrations; no network font dependency. */
+.stApp { --card: #22251e; --raised: #191c17; --line: #383e32; --font: "Segoe UI", Tahoma, Arial, sans-serif; color-scheme: dark; }
+.stApp [data-testid="stMainBlockContainer"] { max-width: 64rem; padding-top: 1.8rem; }
+.stApp [data-testid="stBottomBlockContainer"] { max-width: 64rem; }
+.stApp .st-key-header { padding: .7rem 0 1rem; border-bottom: 1px solid var(--line); }
+.stApp .rv-hero { padding: 1.8rem 0 1rem; }
+.stApp .rv-title { font-size: clamp(2.6rem, 8vw, 5.4rem); line-height: 1.02; }
+.stApp .rv-is-ar .rv-title { line-height: 1.35; }
+.stApp .rv-tagline { font-size: 1.06rem; }
+.stApp [class*="st-key-go-"] button { min-height: 4.2rem; }
+.stApp [class*="st-key-conversation-turn-"] { gap: .7rem; padding-block: .6rem 1.1rem; border-bottom: 1px solid var(--line); }
+.stApp .rv-user { margin-top: .25rem; direction: ltr; }
+.stApp .rv-user > div { padding: .65rem 1rem; border-radius: 16px 16px 4px 16px; max-width: 88%; text-align: start; }
+.stApp .rv-bot { background: var(--raised); border: 1px solid var(--line); border-radius: 16px; border-inline-start: 3px solid var(--lime); padding: .8rem 1rem; max-width: 100%; font-size: 1rem; line-height: 1.65; text-align: start; }
+.stApp [class*="st-key-pick-"] { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: .7rem; gap: .55rem; }
+.stApp [class*="st-key-pick-"] .rv-card { border: 0; background: transparent; }
+.stApp .rv-card { border-radius: 14px; }
+.stApp .rv-media, .stApp .rv-top .rv-media { flex: 0 0 12rem; min-height: 12rem; background-size: cover; background-color: #22271c; border-radius: 12px; overflow: hidden; }
+.stApp .rv-media-label { position: absolute; bottom: 0; inset-inline: 0; background: #111210e8; color: #e5e7dc; font-size: .67rem; padding: .4rem .55rem; line-height: 1.4; text-align: center; }
+.stApp .rv-number { min-width: 1.9rem; height: 1.9rem; font-size: .95rem; border-radius: 8px; }
+.stApp .rv-body { padding: .35rem 1rem .6rem; }
+.stApp .rv-name, .stApp .rv-top .rv-name { font-size: 1.25rem; line-height: 1.4; }
+.stApp .rv-where { font-size: .85rem; gap: .3rem .8rem; }
+.stApp .rv-rating b { color: var(--lime); font-size: 1.25rem; }
+.stApp .rv-rating span { font-size: .83rem; }
+.stApp .rv-sentiment { margin-top: .6rem; padding-top: .6rem; }
+.stApp .rv-why { margin-top: .65rem; padding: .65rem .85rem; }
+.stApp .rv-why li { font-size: .88rem; }
+.stApp .rv-bar { height: .5rem; }
+.stApp .rv-legend { font-size: .8rem; }
+.stApp [class*="st-key-actions-"] { gap: .4rem; }
+.stApp [class*="st-key-act-"] button { min-height: 2.25rem; border-radius: 9px; padding: .2rem .75rem; }
+.stApp [class*="st-key-act-"] button p { font-size: .85rem; }
+.stApp .rv-side .rv-media { min-height: 10rem; background-size: cover; }
+.stApp .rv-name bdi, .stApp .rv-bot, .stApp .rv-user > div { unicode-bidi: isolate; }
+.stApp [data-testid="stChatInput"] textarea { unicode-bidi: plaintext; text-align: start; }
+@media (max-width: 640px) {
+  .stApp .rv-media, .stApp .rv-top .rv-media { flex: none; min-height: 10rem; background-size: contain; }
+  .stApp .rv-body { padding: .75rem .25rem; }
+  .stApp [class*="st-key-pick-"] { padding: .6rem; }
+  .stApp .rv-title { font-size: 2.6rem; }
+}

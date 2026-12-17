@@ -70,7 +70,7 @@ _STRINGS: dict[str, tuple[str, str]] = {
     "find_says": ("Recommend a restaurant", "رشحلي مطعم"),
     "find_note": ("Food, then area, then picks", "نوع الأكل، المنطقة، وبعدين الترشيح"),
     "real": ("What's the real review?", "إيه الريفيو الحقيقي؟"),
-    "real_says": ("Show me the real reviews", "وريني الريفيوهات"),
+    "real_says": ("Show me restaurant reviews", "وريني الريفيوهات"),
     "real_note": ("Name a place, read its customers", "قول اسم مكان واقرا كلام زباينه"),
     "versus": ("Compare restaurants", "قارن بين مطعمين"),
     "versus_says": ("Compare restaurants", "قارنلي بين مطعمين"),

@@ -221,10 +221,11 @@ def show_turn(app: Application, index: int, message: str, result: TurnResult) ->
 
     if facts.kind is K.RECOMMENDATIONS:
         for n, profile in enumerate(facts.profiles, 1):
-            html(ui.place_card(profile, language, n))
-            evidence_panel(profile, language)
-            place_actions(app, f"{index}-{n}", profile, language,
-                          ("reviews", "details", "compare", "explain"))  # fmt: skip
+            with st.container(key=f"pick-{index}-{n}"):
+                html(ui.place_card(profile, language, n))
+                place_actions(app, f"{index}-{n}", profile, language,
+                              ("reviews", "details", "compare", "explain"))  # fmt: skip
+                evidence_panel(profile, language)
     elif facts.kind is K.ASK_WHICH_RESTAURANT:
         for n, profile in enumerate(facts.profiles, 1):
             html(ui.choice_row(n, profile, language))
@@ -286,7 +287,8 @@ def quick_replies(result: TurnResult) -> tuple[str, ...]:
 def chat(app: Application, language: str) -> None:
     turns = st.session_state.turns
     for index, (message, result) in enumerate(turns):
-        show_turn(app, index, message, result)
+        with st.container(key=f"conversation-turn-{index}"):
+            show_turn(app, index, message, result)
     if turns:
         chips(f"turn{len(turns)}", quick_replies(turns[-1][1]), partial(send, app))
     ask(app, language, text("reply", language), "chat-prompt")

@@ -102,8 +102,9 @@ def media(place: RestaurantRecord, language: str, number: int | None = None) -> 
     badge = f'<span class="rv-number">{number}</span>' if number is not None else ""
     label = escape(text("illustration", language), quote=True)
     return (
-        f'<div class="rv-media {art_class(place.cuisine_id)}" role="img" '
-        f'aria-label="{label}" title="{label}">{image}{badge}</div>'
+        f'<div class="rv-media {art_class(place.cuisine_id, getattr(place, "title", ""))}" role="img" '
+        f'aria-label="{label}" title="{label}">{image}{badge}'
+        f'<span class="rv-media-label">{label}</span></div>' 
     )
 
 
