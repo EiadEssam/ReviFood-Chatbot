@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "initial_recommendation": true,
+    "transport_attempted": true,
+    "safe_clarification": true,
+    "results_preserved": true,
+    "next_request_works": true
+  },
+  "passed": true,
+  "events": [
+    {
+      "invoked": true,
+      "decision": "clarification_fallback",
+      "seconds": 1.1199999789823778e-05,
+      "error": "OSError('simulated Ollama outage')",
+      "decision_before_guard": "transport_fallback"
+    }
+  ],
+  "replies": [
+    "Here are 3 picks for Pizza in Al Rehab.",
+    "I'm not sure I understood. Tell me a food and an area, or the name of a restaurant you want to know about.",
+    "لقيتلك 3 مطاعم برجر في الرحاب."
+  ]
+}

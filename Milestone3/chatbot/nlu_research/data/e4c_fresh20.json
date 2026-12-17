@@ -1,0 +1,475 @@
+[
+  {
+    "id": "F001",
+    "category": "recommendations",
+    "language": "mixed",
+    "turns": [
+      {
+        "message": "ممكن 2 burger spots في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "F002",
+    "category": "recommendations",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Recommend three seafood restaurants in First Settlement",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "seafood",
+          "location": "first_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "F003",
+    "category": "recommendations",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "رشحلي بيتزا في التجمع الاول",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "first_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "F004",
+    "category": "details",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Recommend burgers in Rehab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Can I have the website of option three?",
+        "expect": {
+          "kind": "details",
+          "position": 3,
+          "aspect": "website"
+        }
+      }
+    ]
+  },
+  {
+    "id": "F005",
+    "category": "details",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "رشحلي برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "عنوان آخر واحد ايه؟",
+        "expect": {
+          "kind": "details",
+          "position": -1,
+          "aspect": "address"
+        }
+      }
+    ]
+  },
+  {
+    "id": "F006",
+    "category": "details",
+    "language": "arabizi",
+    "turns": [
+      {
+        "message": "3ayez burger fe re7ab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2
+        }
+      },
+      {
+        "message": "3enwano eh",
+        "expect": {
+          "kind": "details",
+          "same_focus": true,
+          "aspect": "address"
+        }
+      }
+    ]
+  },
+  {
+    "id": "F007",
+    "category": "details",
+    "language": "mixed",
+    "turns": [
+      {
+        "message": "رشحلي برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "phone بتاع أول واحد",
+        "expect": {
+          "kind": "details",
+          "position": 1,
+          "aspect": "phone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "F008",
+    "category": "followups",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Recommend burgers in Rehab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "1",
+        "expect": {
+          "kind": "details",
+          "position": 1
+        }
+      },
+      {
+        "message": "Where is it exactly?",
+        "expect": {
+          "kind": "details",
+          "same_focus": true,
+          "aspect": "address"
+        }
+      }
+    ]
+  },
+  {
+    "id": "F009",
+    "category": "reviews",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "رشحلي برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "ايه عيوب المطعم التاني؟",
+        "expect": {
+          "kind": "reviews",
+          "position": 2,
+          "review_filter": "negative"
+        }
+      }
+    ]
+  },
+  {
+    "id": "F010",
+    "category": "reviews",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Recommend burgers in Rehab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "What do customers think about the third one?",
+        "expect": {
+          "kind": "reviews",
+          "position": 3,
+          "review_filter": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "F011",
+    "category": "alternatives",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Recommend burgers in Rehab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Can you suggest extra burger places?",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "F012",
+    "category": "alternatives",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "رشحلي برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "عايز مطاعم برجر تانية",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "F013",
+    "category": "alternatives",
+    "language": "arabizi",
+    "turns": [
+      {
+        "message": "3ayez burger fe re7ab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "momken other burger spots",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "F014",
+    "category": "exclusion",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Recommend pizza in Rehab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "No pizza this time",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "pizza"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "F015",
+    "category": "exclusion",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Recommend pizza in Rehab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Neither burgers nor pizza please",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "pizza",
+            "burgers"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "F016",
+    "category": "exclusion",
+    "language": "arabizi",
+    "turns": [
+      {
+        "message": "3ayez burger fe re7ab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "balash burger delwa2ty",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "burgers"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "F017",
+    "category": "comparison",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "رشحلي برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "قارن بين التاني والتالت",
+        "expect": {
+          "kind": "comparison",
+          "positions": [
+            2,
+            3
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "F018",
+    "category": "reset",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Recommend burgers in Rehab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Please start over",
+        "expect": {
+          "kind": "reset",
+          "cuisine": null,
+          "location": null,
+          "cleared": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "F019",
+    "category": "unsupported",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Could you pay the bill for me?",
+        "expect": {
+          "kind": "not_understood"
+        }
+      }
+    ]
+  },
+  {
+    "id": "F020",
+    "category": "unsupported",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Recommend chicken in Maadi",
+        "expect": {
+          "kind": "unsupported_location"
+        }
+      }
+    ]
+  }
+]

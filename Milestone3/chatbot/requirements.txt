@@ -1,0 +1,2 @@
+# Needed only for the chat interface. The chatbot core uses the standard library.
+streamlit>=1.39,<2

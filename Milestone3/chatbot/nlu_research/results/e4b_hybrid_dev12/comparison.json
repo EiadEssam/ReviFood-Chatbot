@@ -1,0 +1,22 @@
+{
+  "E02": {
+    "n": 12,
+    "passed": 6,
+    "task_success": 0.5,
+    "llm_calls": 0,
+    "invocation_rate": 0.0,
+    "p95_seconds": 0.11731810000128462,
+    "mean_seconds": 0.06985355833376161,
+    "fallbacks": 0
+  },
+  "E4b": {
+    "n": 12,
+    "passed": 12,
+    "task_success": 1.0,
+    "llm_calls": 5,
+    "invocation_rate": 0.4166666666666667,
+    "p95_seconds": 1.946510899999339,
+    "mean_seconds": 0.7093400166666773,
+    "fallbacks": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "seconds": 15.395111299999826,
+  "raw": "{\"intent\": \"unknown\", \"restaurant_name\": null, \"cuisine_id\": null, \"location_id\": null, \"top_k\": null, \"aspects\": [], \"reference\": null, \"positions\": [], \"actions\": [\"greeting\"], \"review_filter\": null, \"comparison_names\": []}",
+  "stats": {
+    "total_duration": 15388649700,
+    "load_duration": 10711093300,
+    "prompt_eval_count": 527,
+    "prompt_eval_duration": 1305456000,
+    "eval_count": 70,
+    "eval_duration": 3356608000,
+    "done_reason": "stop"
+  }
+}

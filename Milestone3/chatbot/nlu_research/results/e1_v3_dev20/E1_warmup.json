@@ -1,0 +1,13 @@
+{
+  "seconds": 11.11086510000041,
+  "raw": "{\"intent\":\"unknown\",\"actions\":[\"greeting\"]}",
+  "stats": {
+    "total_duration": 11019470300,
+    "load_duration": 8787975200,
+    "prompt_eval_count": 588,
+    "prompt_eval_duration": 1644491000,
+    "eval_count": 12,
+    "eval_duration": 568514000,
+    "done_reason": "stop"
+  }
+}

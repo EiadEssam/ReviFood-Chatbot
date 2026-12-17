@@ -1,0 +1,48 @@
+{
+  "models": [
+    {
+      "id": "rules-nlu-v1",
+      "task": "nlu",
+      "factory": "Milestone3.chatbot.nlu.rules:build",
+      "modes": ["mock", "real"],
+      "priority": 100,
+      "owner": "Ali",
+      "description": "Dictionaries, aliases and fuzzy matching"
+    },
+    {
+      "id": "templates-v1",
+      "task": "response",
+      "factory": "Milestone3.chatbot.responses.templates:build",
+      "modes": ["mock", "real"],
+      "priority": 100,
+      "owner": "Ali",
+      "description": "Controlled Arabic and English templates"
+    },
+    {
+      "id": "sentiment-module",
+      "task": "sentiment",
+      "factory": "Milestone3.chatbot.adapters.modules:build_sentiment",
+      "modes": ["real"],
+      "priority": 0,
+      "owner": "Yassin",
+      "description": "MARBERT, XLM-R and the E9d gate; used only for text outside the dataset"
+    },
+    {
+      "id": "mock-sentiment-ar",
+      "task": "sentiment",
+      "factory": "Milestone3.chatbot.adapters.mock:build_arabic_sentiment",
+      "modes": ["mock"],
+      "languages": ["ar", "mixed", "arabizi"],
+      "is_mock": true,
+      "description": "Keyword mock that stands in for an Arabic model"
+    },
+    {
+      "id": "mock-sentiment-general",
+      "task": "sentiment",
+      "factory": "Milestone3.chatbot.adapters.mock:build_shared_sentiment",
+      "modes": ["mock"],
+      "is_mock": true,
+      "description": "The team's shared mock fixture"
+    }
+  ]
+}

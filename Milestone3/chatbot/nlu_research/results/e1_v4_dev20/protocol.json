@@ -1,0 +1,42 @@
+{
+  "dataset_sha256": "b75fa2d1861f1e6dbe244f9f8f1af36db87f472f135fdc1aac8dfa023a23bdf7",
+  "prompt_sha256": "3a9e6d8a7b41bed9d68ffe5a9a8fd65a713af5057668117b9a07a8dd5fb41fb1",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 2048,
+    "num_predict": 256,
+    "seed": 42
+  },
+  "count": 20,
+  "systems": [
+    "E1"
+  ],
+  "context_version": "v4_fixture",
+  "context_builder_sha256": "edf10df0cc0cf317345b121476386559679644b5fb35858fe2e2b1c9ccc47986",
+  "transport_schema": "sparse",
+  "schema_sha256": "4b70f3a852c46a845d6a1d529fed1724a960759df95484d24e3b5c1fdd61c76a",
+  "prompt_version": "v3",
+  "subset": "dev20",
+  "case_ids": [
+    "B002",
+    "B004",
+    "B009",
+    "B016",
+    "B019",
+    "B023",
+    "B030",
+    "B035",
+    "B036",
+    "B044",
+    "B050",
+    "B053",
+    "B056",
+    "B064",
+    "B073",
+    "B075",
+    "B076",
+    "B081",
+    "B089",
+    "B092"
+  ]
+}

@@ -1,0 +1,2373 @@
+[
+  {
+    "id": "H001",
+    "category": "recommendations",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "ممكن مكان بيقدم مشويات في التجمع الخامس؟",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "grills",
+          "location": "fifth_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H002",
+    "category": "recommendations",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز تلات مطاعم بيتزا في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "al_rehab",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H003",
+    "category": "recommendations",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "رشحلي مكانين فطار في التجمع الاول",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "breakfast",
+          "location": "first_settlement",
+          "count": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H004",
+    "category": "recommendations",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "نفسي في أكل سوري في الخامس",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "levantine",
+          "location": "fifth_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H005",
+    "category": "recommendations",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "أحسن مطاعم سمك في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "seafood",
+          "location": "al_rehab",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H006",
+    "category": "recommendations",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "فين آكل برجر في التجمع الأول؟",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "first_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H007",
+    "category": "recommendations",
+    "language": "en",
+    "turns": [
+      {
+        "message": "I am craving pizza in the Fifth Settlement",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "fifth_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H008",
+    "category": "recommendations",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Suggest two cafes in Rehab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "cafe",
+          "location": "al_rehab",
+          "count": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H009",
+    "category": "recommendations",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Where can we eat grilled food in First Settlement?",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "grills",
+          "location": "first_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H010",
+    "category": "recommendations",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Find me three dessert spots in Fifth Settlement",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "desserts",
+          "location": "fifth_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H011",
+    "category": "recommendations",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Looking for Italian food in Rehab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "italian",
+          "location": "al_rehab",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H012",
+    "category": "recommendations",
+    "language": "az",
+    "turns": [
+      {
+        "message": "nefsy f sushi fel 5ames",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "sushi_japanese",
+          "location": "fifth_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H013",
+    "category": "recommendations",
+    "language": "az",
+    "turns": [
+      {
+        "message": "rasha7ly 2 mata3em burger fe re7ab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H014",
+    "category": "recommendations",
+    "language": "az",
+    "turns": [
+      {
+        "message": "3ayez akl masry fe tagamo3 awel",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "egyptian",
+          "location": "first_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H015",
+    "category": "recommendations",
+    "language": "mix",
+    "turns": [
+      {
+        "message": "عايز 2 pizza places في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "al_rehab",
+          "count": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H016",
+    "category": "details",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "عنوان أول واحد ايه",
+        "expect": {
+          "kind": "details",
+          "aspect": "address",
+          "position": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "H017",
+    "category": "details",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "التاني فاتح لحد امتى؟",
+        "expect": {
+          "kind": "details",
+          "aspect": "hours",
+          "position": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H018",
+    "category": "details",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "عايز موقع التاني على النت",
+        "expect": {
+          "kind": "details",
+          "aspect": "website",
+          "position": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H019",
+    "category": "details",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "بكام عند التاني؟",
+        "expect": {
+          "kind": "details",
+          "aspect": "price",
+          "position": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H020",
+    "category": "details",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Could you share the second place’s address?",
+        "expect": {
+          "kind": "details",
+          "aspect": "address",
+          "position": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H021",
+    "category": "details",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "When does the second restaurant close?",
+        "expect": {
+          "kind": "details",
+          "aspect": "hours",
+          "position": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H022",
+    "category": "details",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Is there a website for number two?",
+        "expect": {
+          "kind": "details",
+          "aspect": "website",
+          "position": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H023",
+    "category": "details",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "el tany 3enwano eh",
+        "expect": {
+          "kind": "details",
+          "aspect": "address",
+          "position": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H024",
+    "category": "details",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "menu el tany law sama7t",
+        "expect": {
+          "kind": "details",
+          "aspect": "menu",
+          "position": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H025",
+    "category": "details",
+    "language": "mix",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "هاتلي Google Maps للتاني",
+        "expect": {
+          "kind": "details",
+          "aspect": "map",
+          "position": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "H026",
+    "category": "reviews",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "إيه عيوب أول مطعم؟",
+        "expect": {
+          "kind": "reviews",
+          "position": 1,
+          "review_filter": "negative"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H027",
+    "category": "reviews",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "الناس مدحت إيه في أول واحد؟",
+        "expect": {
+          "kind": "reviews",
+          "position": 1,
+          "review_filter": "positive"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H028",
+    "category": "reviews",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "وريني آراء الناس عن أول واحد",
+        "expect": {
+          "kind": "reviews",
+          "position": 1,
+          "review_filter": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "H029",
+    "category": "reviews",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "في مشاكل عند أول مطعم؟",
+        "expect": {
+          "kind": "reviews",
+          "position": 1,
+          "review_filter": "negative"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H030",
+    "category": "reviews",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "What are the downsides of the first option?",
+        "expect": {
+          "kind": "reviews",
+          "position": 1,
+          "review_filter": "negative"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H031",
+    "category": "reviews",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Show positive feedback for the first one",
+        "expect": {
+          "kind": "reviews",
+          "position": 1,
+          "review_filter": "positive"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H032",
+    "category": "reviews",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "What do diners think of the first restaurant?",
+        "expect": {
+          "kind": "reviews",
+          "position": 1,
+          "review_filter": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "H033",
+    "category": "reviews",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "eh el shakawy 3an awel wa7ed",
+        "expect": {
+          "kind": "reviews",
+          "position": 1,
+          "review_filter": "negative"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H034",
+    "category": "reviews",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "3ayez reviewz awel wa7ed",
+        "expect": {
+          "kind": "reviews",
+          "position": 1,
+          "review_filter": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "H035",
+    "category": "reviews",
+    "language": "mix",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "هات negative reviews بتاعة أول واحد",
+        "expect": {
+          "kind": "reviews",
+          "position": 1,
+          "review_filter": "negative"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H036",
+    "category": "context",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "نفسي في بيتزا",
+        "expect": {
+          "kind": "ask_location",
+          "cuisine": "pizza"
+        }
+      },
+      {
+        "message": "التجمع الخامس",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "fifth_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H037",
+    "category": "context",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز أكل إيطالي",
+        "expect": {
+          "kind": "ask_location",
+          "cuisine": "italian"
+        }
+      },
+      {
+        "message": "مدينة الرحاب لو سمحت",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "italian",
+          "location": "al_rehab",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H038",
+    "category": "context",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "محتاج مشويات",
+        "expect": {
+          "kind": "ask_location",
+          "cuisine": "grills"
+        }
+      },
+      {
+        "message": "التجمع الأول",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "grills",
+          "location": "first_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H039",
+    "category": "context",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز فطار",
+        "expect": {
+          "kind": "ask_location",
+          "cuisine": "breakfast"
+        }
+      },
+      {
+        "message": "الخامس",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "breakfast",
+          "location": "fifth_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H040",
+    "category": "context",
+    "language": "en",
+    "turns": [
+      {
+        "message": "I want seafood",
+        "expect": {
+          "kind": "ask_location",
+          "cuisine": "seafood"
+        }
+      },
+      {
+        "message": "First Settlement",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "seafood",
+          "location": "first_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H041",
+    "category": "context",
+    "language": "en",
+    "turns": [
+      {
+        "message": "I feel like a burger",
+        "expect": {
+          "kind": "ask_location",
+          "cuisine": "burgers"
+        }
+      },
+      {
+        "message": "Rehab City",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H042",
+    "category": "context",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Recommend some pizza",
+        "expect": {
+          "kind": "ask_location",
+          "cuisine": "pizza"
+        }
+      },
+      {
+        "message": "Fifth Settlement",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "fifth_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H043",
+    "category": "context",
+    "language": "az",
+    "turns": [
+      {
+        "message": "3ayez mashawy",
+        "expect": {
+          "kind": "ask_location",
+          "cuisine": "grills"
+        }
+      },
+      {
+        "message": "re7ab",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "grills",
+          "location": "al_rehab",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H044",
+    "category": "context",
+    "language": "az",
+    "turns": [
+      {
+        "message": "nefsy f pasta",
+        "expect": {
+          "kind": "ask_location",
+          "cuisine": "italian"
+        }
+      },
+      {
+        "message": "tagamo3 5ames",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "italian",
+          "location": "fifth_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H045",
+    "category": "context",
+    "language": "mix",
+    "turns": [
+      {
+        "message": "عايز sushi",
+        "expect": {
+          "kind": "ask_location",
+          "cuisine": "sushi_japanese"
+        }
+      },
+      {
+        "message": "Fifth Settlement",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "sushi_japanese",
+          "location": "fifth_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H046",
+    "category": "context",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2
+        }
+      },
+      {
+        "message": "ممكن أعرف رقم تليفونه؟",
+        "expect": {
+          "kind": "details",
+          "aspect": "phone",
+          "same_focus": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H047",
+    "category": "context",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2
+        }
+      },
+      {
+        "message": "هو فين بالضبط؟",
+        "expect": {
+          "kind": "details",
+          "aspect": "address",
+          "same_focus": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H048",
+    "category": "context",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2
+        }
+      },
+      {
+        "message": "طب مواعيده؟",
+        "expect": {
+          "kind": "details",
+          "aspect": "hours",
+          "same_focus": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H049",
+    "category": "context",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2
+        }
+      },
+      {
+        "message": "عايز المنيو بتاعه",
+        "expect": {
+          "kind": "details",
+          "aspect": "menu",
+          "same_focus": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H050",
+    "category": "context",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2
+        }
+      },
+      {
+        "message": "Could I call them?",
+        "expect": {
+          "kind": "details",
+          "aspect": "phone",
+          "same_focus": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H051",
+    "category": "context",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2
+        }
+      },
+      {
+        "message": "Where exactly is it?",
+        "expect": {
+          "kind": "details",
+          "aspect": "address",
+          "same_focus": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H052",
+    "category": "context",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2
+        }
+      },
+      {
+        "message": "What time does it open?",
+        "expect": {
+          "kind": "details",
+          "aspect": "hours",
+          "same_focus": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H053",
+    "category": "context",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2
+        }
+      },
+      {
+        "message": "raqam bta3o eh",
+        "expect": {
+          "kind": "details",
+          "aspect": "phone",
+          "same_focus": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H054",
+    "category": "context",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2
+        }
+      },
+      {
+        "message": "3enwano feen",
+        "expect": {
+          "kind": "details",
+          "aspect": "address",
+          "same_focus": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H055",
+    "category": "context",
+    "language": "mix",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2
+        }
+      },
+      {
+        "message": "ال website بتاعه ايه؟",
+        "expect": {
+          "kind": "details",
+          "aspect": "website",
+          "same_focus": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H056",
+    "category": "alternatives",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "في اختيارات برجر تانية؟",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H057",
+    "category": "alternatives",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "هات بدائل لنفس نوع الأكل",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H058",
+    "category": "alternatives",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "عايز غير المطاعم دي",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H059",
+    "category": "alternatives",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "ممكن ترشيحات إضافية؟",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H060",
+    "category": "alternatives",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Could you suggest some additional burger spots?",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H061",
+    "category": "alternatives",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Are there other burger joints to try?",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H062",
+    "category": "alternatives",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "What else would you recommend in that area?",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H063",
+    "category": "alternatives",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "momken mata3em burger tanya",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H064",
+    "category": "alternatives",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "fe 7aga tanya zay dol",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H065",
+    "category": "alternatives",
+    "language": "mix",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "ممكن more burger options؟",
+        "expect": {
+          "kind": [
+            "recommendations",
+            "no_more"
+          ],
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "more": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H066",
+    "category": "exclusion",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "بلاش برجر المرة دي",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "burgers"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H067",
+    "category": "exclusion",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز بيتزا في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "ممكن أكل غير البيتزا؟",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "pizza"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H068",
+    "category": "exclusion",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز فراخ في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "chicken",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "مش حابب الفراخ دلوقتي",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "chicken"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H069",
+    "category": "exclusion",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز مشويات في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "grills",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "من غير مشويات لو سمحت",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "grills"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H070",
+    "category": "exclusion",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "I would rather not have burgers this time",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "burgers"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H071",
+    "category": "exclusion",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز بيتزا في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Could we skip pizza for now?",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "pizza"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H072",
+    "category": "exclusion",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز بيتزا في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "I want food that is neither pizza nor burgers",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "pizza",
+            "burgers"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H073",
+    "category": "exclusion",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "msh 3ayez burger el mara di",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "burgers"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H074",
+    "category": "exclusion",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز بيتزا في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "balash pizza",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "pizza"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H075",
+    "category": "exclusion",
+    "language": "mix",
+    "turns": [
+      {
+        "message": "عايز فراخ في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "chicken",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "عايز options except chicken",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": null,
+          "location": "al_rehab",
+          "exclude": [
+            "chicken"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H076",
+    "category": "comparison",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "مين أحسن الأول ولا التاني؟",
+        "expect": {
+          "kind": "comparison",
+          "positions": [
+            1,
+            2
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H077",
+    "category": "comparison",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "قارنلي التاني مع التالت",
+        "expect": {
+          "kind": "comparison",
+          "positions": [
+            2,
+            3
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H078",
+    "category": "comparison",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "الفرق بين الأول والأخير",
+        "expect": {
+          "kind": "comparison",
+          "positions": [
+            1,
+            -1
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H079",
+    "category": "comparison",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "انهي أفضل التاني ولا الأول؟",
+        "expect": {
+          "kind": "comparison",
+          "positions": [
+            2,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H080",
+    "category": "comparison",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "How do the first and second compare?",
+        "expect": {
+          "kind": "comparison",
+          "positions": [
+            1,
+            2
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H081",
+    "category": "comparison",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Which is better, second or third?",
+        "expect": {
+          "kind": "comparison",
+          "positions": [
+            2,
+            3
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H082",
+    "category": "comparison",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Compare the last one with the first one",
+        "expect": {
+          "kind": "comparison",
+          "positions": [
+            -1,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H083",
+    "category": "comparison",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "2aren awel w talet",
+        "expect": {
+          "kind": "comparison",
+          "positions": [
+            1,
+            3
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H084",
+    "category": "comparison",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "meen a7san el tany wala el talet",
+        "expect": {
+          "kind": "comparison",
+          "positions": [
+            2,
+            3
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H085",
+    "category": "comparison",
+    "language": "mix",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Compare الأول والتاني",
+        "expect": {
+          "kind": "comparison",
+          "positions": [
+            1,
+            2
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "H086",
+    "category": "ambiguity",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "رقم كنتاكي",
+        "expect": {
+          "kind": "ask_which_restaurant",
+          "candidate_brand": "KFC"
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2,
+          "aspect": "phone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H087",
+    "category": "ambiguity",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عنوان بيتزا هت",
+        "expect": {
+          "kind": "ask_which_restaurant",
+          "candidate_brand": "Pizza Hut"
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2,
+          "aspect": "address"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H088",
+    "category": "ambiguity",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Phone number for Burger King",
+        "expect": {
+          "kind": "ask_which_restaurant",
+          "candidate_brand": "Burger King"
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2,
+          "aspect": "phone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H089",
+    "category": "ambiguity",
+    "language": "az",
+    "turns": [
+      {
+        "message": "raqam KFC",
+        "expect": {
+          "kind": "ask_which_restaurant",
+          "candidate_brand": "KFC"
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2,
+          "aspect": "phone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H090",
+    "category": "ambiguity",
+    "language": "mix",
+    "turns": [
+      {
+        "message": "هات menu بتاع Pizza Hut",
+        "expect": {
+          "kind": "ask_which_restaurant",
+          "candidate_brand": "Pizza Hut"
+        }
+      },
+      {
+        "message": "2",
+        "expect": {
+          "kind": "details",
+          "position": 2,
+          "aspect": "menu"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H091",
+    "category": "unsupported",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "احجزلي ترابيزة بكرة الساعة سبعة",
+        "expect": {
+          "kind": "not_understood"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H092",
+    "category": "unsupported",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "ابعتلي أوردر على عنوان بيتي",
+        "expect": {
+          "kind": "not_understood"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H093",
+    "category": "unsupported",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Recommend pizza in Maadi",
+        "expect": {
+          "kind": "unsupported_location"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H094",
+    "category": "unsupported",
+    "language": "en",
+    "turns": [
+      {
+        "message": "Can you pay my restaurant bill?",
+        "expect": {
+          "kind": "not_understood"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H095",
+    "category": "unsupported",
+    "language": "az",
+    "turns": [
+      {
+        "message": "e7gezly table bokra",
+        "expect": {
+          "kind": "not_understood"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H096",
+    "category": "switch_reset",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "خلاص عايز بيتزا في التجمع الأول",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "first_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H097",
+    "category": "switch_reset",
+    "language": "ar",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "ابدأ من الأول",
+        "expect": {
+          "kind": "reset",
+          "cuisine": null,
+          "location": null,
+          "cleared": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H098",
+    "category": "switch_reset",
+    "language": "en",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "Actually I want grills in Fifth Settlement",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "grills",
+          "location": "fifth_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H099",
+    "category": "switch_reset",
+    "language": "az",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "3ayez pizza fe tagamo3 5ames",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "pizza",
+          "location": "fifth_settlement",
+          "count": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "H100",
+    "category": "switch_reset",
+    "language": "mix",
+    "turns": [
+      {
+        "message": "عايز برجر في الرحاب",
+        "expect": {
+          "kind": "recommendations",
+          "cuisine": "burgers",
+          "location": "al_rehab",
+          "count": 3
+        }
+      },
+      {
+        "message": "new chat من فضلك",
+        "expect": {
+          "kind": "reset",
+          "cuisine": null,
+          "location": null,
+          "cleared": true
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,673 @@
+{
+  "n": 20,
+  "intent_accuracy": 1.0,
+  "intent_macro_f1": 1.0,
+  "strict_exact_match": 0.75,
+  "valid_output_rate": 1.0,
+  "field_accuracy": {
+    "intent": 1.0,
+    "restaurant_name": 0.75,
+    "cuisine_id": 1.0,
+    "location_id": 1.0,
+    "top_k": 1.0,
+    "aspects": 1.0,
+    "reference": 1.0,
+    "positions": 1.0,
+    "actions": 1.0,
+    "review_filter": 1.0,
+    "comparison_names": 1.0
+  },
+  "entity_precision": 0.8214285714285714,
+  "entity_recall": 1.0,
+  "entity_f1": 0.9019607843137255,
+  "aspect_requested": {
+    "n": 6,
+    "accuracy": 1.0
+  },
+  "reference_requested": {
+    "n": 4,
+    "accuracy": 1.0
+  },
+  "confusion_matrix": {
+    "recommend": {
+      "recommend": 7
+    },
+    "details": {
+      "details": 7
+    },
+    "reviews": {
+      "reviews": 2
+    },
+    "locations": {},
+    "cuisines": {
+      "cuisines": 1
+    },
+    "search": {
+      "search": 2
+    },
+    "unknown": {
+      "unknown": 1
+    }
+  },
+  "latency_seconds": {
+    "n": 20,
+    "mean": 0.04082066000005398,
+    "p50": 0.040355149999868445,
+    "p95": 0.07836520000000746,
+    "within_3s": 1.0
+  },
+  "by_language": {
+    "ar": {
+      "n": 7,
+      "intent_accuracy": 1.0,
+      "intent_macro_f1": 1.0,
+      "strict_exact_match": 0.5714285714285714,
+      "valid_output_rate": 1.0,
+      "field_accuracy": {
+        "intent": 1.0,
+        "restaurant_name": 0.5714285714285714,
+        "cuisine_id": 1.0,
+        "location_id": 1.0,
+        "top_k": 1.0,
+        "aspects": 1.0,
+        "reference": 1.0,
+        "positions": 1.0,
+        "actions": 1.0,
+        "review_filter": 1.0,
+        "comparison_names": 1.0
+      },
+      "entity_precision": 0.75,
+      "entity_recall": 1.0,
+      "entity_f1": 0.8571428571428571,
+      "aspect_requested": {
+        "n": 1,
+        "accuracy": 1.0
+      },
+      "reference_requested": {
+        "n": 1,
+        "accuracy": 1.0
+      },
+      "confusion_matrix": {
+        "recommend": {
+          "recommend": 3
+        },
+        "details": {
+          "details": 2
+        },
+        "reviews": {
+          "reviews": 1
+        },
+        "locations": {},
+        "cuisines": {},
+        "search": {},
+        "unknown": {
+          "unknown": 1
+        }
+      },
+      "latency_seconds": {
+        "n": 7,
+        "mean": 0.010450957142893458,
+        "p50": 0.009892400000353518,
+        "p95": 0.02239389999976993,
+        "within_3s": 1.0
+      }
+    },
+    "arabizi": {
+      "n": 3,
+      "intent_accuracy": 1.0,
+      "intent_macro_f1": 1.0,
+      "strict_exact_match": 0.6666666666666666,
+      "valid_output_rate": 1.0,
+      "field_accuracy": {
+        "intent": 1.0,
+        "restaurant_name": 0.6666666666666666,
+        "cuisine_id": 1.0,
+        "location_id": 1.0,
+        "top_k": 1.0,
+        "aspects": 1.0,
+        "reference": 1.0,
+        "positions": 1.0,
+        "actions": 1.0,
+        "review_filter": 1.0,
+        "comparison_names": 1.0
+      },
+      "entity_precision": 0.75,
+      "entity_recall": 1.0,
+      "entity_f1": 0.8571428571428571,
+      "aspect_requested": {
+        "n": 1,
+        "accuracy": 1.0
+      },
+      "reference_requested": {
+        "n": 1,
+        "accuracy": 1.0
+      },
+      "confusion_matrix": {
+        "recommend": {
+          "recommend": 1
+        },
+        "details": {
+          "details": 1
+        },
+        "reviews": {
+          "reviews": 1
+        },
+        "locations": {},
+        "cuisines": {},
+        "search": {},
+        "unknown": {}
+      },
+      "latency_seconds": {
+        "n": 3,
+        "mean": 0.054643200000403645,
+        "p50": 0.0585839000004853,
+        "p95": 0.06124499999987165,
+        "within_3s": 1.0
+      }
+    },
+    "en": {
+      "n": 7,
+      "intent_accuracy": 1.0,
+      "intent_macro_f1": 1.0,
+      "strict_exact_match": 0.8571428571428571,
+      "valid_output_rate": 1.0,
+      "field_accuracy": {
+        "intent": 1.0,
+        "restaurant_name": 0.8571428571428571,
+        "cuisine_id": 1.0,
+        "location_id": 1.0,
+        "top_k": 1.0,
+        "aspects": 1.0,
+        "reference": 1.0,
+        "positions": 1.0,
+        "actions": 1.0,
+        "review_filter": 1.0,
+        "comparison_names": 1.0
+      },
+      "entity_precision": 0.8888888888888888,
+      "entity_recall": 1.0,
+      "entity_f1": 0.9411764705882353,
+      "aspect_requested": {
+        "n": 2,
+        "accuracy": 1.0
+      },
+      "reference_requested": {
+        "n": 1,
+        "accuracy": 1.0
+      },
+      "confusion_matrix": {
+        "recommend": {
+          "recommend": 2
+        },
+        "details": {
+          "details": 2
+        },
+        "reviews": {},
+        "locations": {},
+        "cuisines": {
+          "cuisines": 1
+        },
+        "search": {
+          "search": 2
+        },
+        "unknown": {}
+      },
+      "latency_seconds": {
+        "n": 7,
+        "mean": 0.06819052857151421,
+        "p50": 0.07128170000032696,
+        "p95": 0.10894150000058289,
+        "within_3s": 1.0
+      }
+    },
+    "mixed": {
+      "n": 3,
+      "intent_accuracy": 1.0,
+      "intent_macro_f1": 1.0,
+      "strict_exact_match": 1.0,
+      "valid_output_rate": 1.0,
+      "field_accuracy": {
+        "intent": 1.0,
+        "restaurant_name": 1.0,
+        "cuisine_id": 1.0,
+        "location_id": 1.0,
+        "top_k": 1.0,
+        "aspects": 1.0,
+        "reference": 1.0,
+        "positions": 1.0,
+        "actions": 1.0,
+        "review_filter": 1.0,
+        "comparison_names": 1.0
+      },
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "entity_f1": 1.0,
+      "aspect_requested": {
+        "n": 2,
+        "accuracy": 1.0
+      },
+      "reference_requested": {
+        "n": 1,
+        "accuracy": 1.0
+      },
+      "confusion_matrix": {
+        "recommend": {
+          "recommend": 1
+        },
+        "details": {
+          "details": 2
+        },
+        "reviews": {},
+        "locations": {},
+        "cuisines": {},
+        "search": {},
+        "unknown": {}
+      },
+      "latency_seconds": {
+        "n": 3,
+        "mean": 0.033997733333004966,
+        "p50": 0.025723199999447388,
+        "p95": 0.05616529999952036,
+        "within_3s": 1.0
+      }
+    }
+  },
+  "by_category": {
+    "actions": {
+      "n": 2,
+      "intent_accuracy": 1.0,
+      "intent_macro_f1": 1.0,
+      "strict_exact_match": 1.0,
+      "valid_output_rate": 1.0,
+      "field_accuracy": {
+        "intent": 1.0,
+        "restaurant_name": 1.0,
+        "cuisine_id": 1.0,
+        "location_id": 1.0,
+        "top_k": 1.0,
+        "aspects": 1.0,
+        "reference": 1.0,
+        "positions": 1.0,
+        "actions": 1.0,
+        "review_filter": 1.0,
+        "comparison_names": 1.0
+      },
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "entity_f1": 1.0,
+      "aspect_requested": {
+        "n": 0,
+        "accuracy": 0.0
+      },
+      "reference_requested": {
+        "n": 1,
+        "accuracy": 1.0
+      },
+      "confusion_matrix": {
+        "recommend": {
+          "recommend": 1
+        },
+        "details": {
+          "details": 1
+        },
+        "reviews": {},
+        "locations": {},
+        "cuisines": {},
+        "search": {},
+        "unknown": {}
+      },
+      "latency_seconds": {
+        "n": 2,
+        "mean": 0.02492759999995542,
+        "p50": 0.02492759999995542,
+        "p95": 0.03940049999982875,
+        "within_3s": 1.0
+      }
+    },
+    "catalog": {
+      "n": 1,
+      "intent_accuracy": 1.0,
+      "intent_macro_f1": 1.0,
+      "strict_exact_match": 1.0,
+      "valid_output_rate": 1.0,
+      "field_accuracy": {
+        "intent": 1.0,
+        "restaurant_name": 1.0,
+        "cuisine_id": 1.0,
+        "location_id": 1.0,
+        "top_k": 1.0,
+        "aspects": 1.0,
+        "reference": 1.0,
+        "positions": 1.0,
+        "actions": 1.0,
+        "review_filter": 1.0,
+        "comparison_names": 1.0
+      },
+      "entity_precision": 0.0,
+      "entity_recall": 0.0,
+      "entity_f1": 0.0,
+      "aspect_requested": {
+        "n": 0,
+        "accuracy": 0.0
+      },
+      "reference_requested": {
+        "n": 0,
+        "accuracy": 0.0
+      },
+      "confusion_matrix": {
+        "recommend": {},
+        "details": {},
+        "reviews": {},
+        "locations": {},
+        "cuisines": {
+          "cuisines": 1
+        },
+        "search": {},
+        "unknown": {}
+      },
+      "latency_seconds": {
+        "n": 1,
+        "mean": 0.07836520000000746,
+        "p50": 0.07836520000000746,
+        "p95": 0.07836520000000746,
+        "within_3s": 1.0
+      }
+    },
+    "context": {
+      "n": 4,
+      "intent_accuracy": 1.0,
+      "intent_macro_f1": 1.0,
+      "strict_exact_match": 1.0,
+      "valid_output_rate": 1.0,
+      "field_accuracy": {
+        "intent": 1.0,
+        "restaurant_name": 1.0,
+        "cuisine_id": 1.0,
+        "location_id": 1.0,
+        "top_k": 1.0,
+        "aspects": 1.0,
+        "reference": 1.0,
+        "positions": 1.0,
+        "actions": 1.0,
+        "review_filter": 1.0,
+        "comparison_names": 1.0
+      },
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "entity_f1": 1.0,
+      "aspect_requested": {
+        "n": 3,
+        "accuracy": 1.0
+      },
+      "reference_requested": {
+        "n": 3,
+        "accuracy": 1.0
+      },
+      "confusion_matrix": {
+        "recommend": {
+          "recommend": 1
+        },
+        "details": {
+          "details": 3
+        },
+        "reviews": {},
+        "locations": {},
+        "cuisines": {},
+        "search": {},
+        "unknown": {}
+      },
+      "latency_seconds": {
+        "n": 4,
+        "mean": 0.031185424999875977,
+        "p50": 0.030707249999977648,
+        "p95": 0.06124499999987165,
+        "within_3s": 1.0
+      }
+    },
+    "details": {
+      "n": 3,
+      "intent_accuracy": 1.0,
+      "intent_macro_f1": 1.0,
+      "strict_exact_match": 1.0,
+      "valid_output_rate": 1.0,
+      "field_accuracy": {
+        "intent": 1.0,
+        "restaurant_name": 1.0,
+        "cuisine_id": 1.0,
+        "location_id": 1.0,
+        "top_k": 1.0,
+        "aspects": 1.0,
+        "reference": 1.0,
+        "positions": 1.0,
+        "actions": 1.0,
+        "review_filter": 1.0,
+        "comparison_names": 1.0
+      },
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "entity_f1": 1.0,
+      "aspect_requested": {
+        "n": 3,
+        "accuracy": 1.0
+      },
+      "reference_requested": {
+        "n": 0,
+        "accuracy": 0.0
+      },
+      "confusion_matrix": {
+        "recommend": {},
+        "details": {
+          "details": 3
+        },
+        "reviews": {},
+        "locations": {},
+        "cuisines": {},
+        "search": {},
+        "unknown": {}
+      },
+      "latency_seconds": {
+        "n": 3,
+        "mean": 0.04758759999973942,
+        "p50": 0.05616529999952036,
+        "p95": 0.07799009999962436,
+        "within_3s": 1.0
+      }
+    },
+    "out_of_scope_social": {
+      "n": 1,
+      "intent_accuracy": 1.0,
+      "intent_macro_f1": 1.0,
+      "strict_exact_match": 0.0,
+      "valid_output_rate": 1.0,
+      "field_accuracy": {
+        "intent": 1.0,
+        "restaurant_name": 0.0,
+        "cuisine_id": 1.0,
+        "location_id": 1.0,
+        "top_k": 1.0,
+        "aspects": 1.0,
+        "reference": 1.0,
+        "positions": 1.0,
+        "actions": 1.0,
+        "review_filter": 1.0,
+        "comparison_names": 1.0
+      },
+      "entity_precision": 0.0,
+      "entity_recall": 0.0,
+      "entity_f1": 0.0,
+      "aspect_requested": {
+        "n": 0,
+        "accuracy": 0.0
+      },
+      "reference_requested": {
+        "n": 0,
+        "accuracy": 0.0
+      },
+      "confusion_matrix": {
+        "recommend": {},
+        "details": {},
+        "reviews": {},
+        "locations": {},
+        "cuisines": {},
+        "search": {},
+        "unknown": {
+          "unknown": 1
+        }
+      },
+      "latency_seconds": {
+        "n": 1,
+        "mean": 0.00813079999988986,
+        "p50": 0.00813079999988986,
+        "p95": 0.00813079999988986,
+        "within_3s": 1.0
+      }
+    },
+    "recommendation": {
+      "n": 5,
+      "intent_accuracy": 1.0,
+      "intent_macro_f1": 1.0,
+      "strict_exact_match": 0.2,
+      "valid_output_rate": 1.0,
+      "field_accuracy": {
+        "intent": 1.0,
+        "restaurant_name": 0.2,
+        "cuisine_id": 1.0,
+        "location_id": 1.0,
+        "top_k": 1.0,
+        "aspects": 1.0,
+        "reference": 1.0,
+        "positions": 1.0,
+        "actions": 1.0,
+        "review_filter": 1.0,
+        "comparison_names": 1.0
+      },
+      "entity_precision": 0.7333333333333333,
+      "entity_recall": 1.0,
+      "entity_f1": 0.8461538461538461,
+      "aspect_requested": {
+        "n": 0,
+        "accuracy": 0.0
+      },
+      "reference_requested": {
+        "n": 0,
+        "accuracy": 0.0
+      },
+      "confusion_matrix": {
+        "recommend": {
+          "recommend": 5
+        },
+        "details": {},
+        "reviews": {},
+        "locations": {},
+        "cuisines": {},
+        "search": {},
+        "unknown": {}
+      },
+      "latency_seconds": {
+        "n": 5,
+        "mean": 0.04221034000020154,
+        "p50": 0.025723199999447388,
+        "p95": 0.10894150000058289,
+        "within_3s": 1.0
+      }
+    },
+    "reviews": {
+      "n": 2,
+      "intent_accuracy": 1.0,
+      "intent_macro_f1": 1.0,
+      "strict_exact_match": 1.0,
+      "valid_output_rate": 1.0,
+      "field_accuracy": {
+        "intent": 1.0,
+        "restaurant_name": 1.0,
+        "cuisine_id": 1.0,
+        "location_id": 1.0,
+        "top_k": 1.0,
+        "aspects": 1.0,
+        "reference": 1.0,
+        "positions": 1.0,
+        "actions": 1.0,
+        "review_filter": 1.0,
+        "comparison_names": 1.0
+      },
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "entity_f1": 1.0,
+      "aspect_requested": {
+        "n": 0,
+        "accuracy": 0.0
+      },
+      "reference_requested": {
+        "n": 0,
+        "accuracy": 0.0
+      },
+      "confusion_matrix": {
+        "recommend": {},
+        "details": {},
+        "reviews": {
+          "reviews": 2
+        },
+        "locations": {},
+        "cuisines": {},
+        "search": {},
+        "unknown": {}
+      },
+      "latency_seconds": {
+        "n": 2,
+        "mean": 0.03508960000044681,
+        "p50": 0.03508960000044681,
+        "p95": 0.0585839000004853,
+        "within_3s": 1.0
+      }
+    },
+    "search": {
+      "n": 2,
+      "intent_accuracy": 1.0,
+      "intent_macro_f1": 1.0,
+      "strict_exact_match": 1.0,
+      "valid_output_rate": 1.0,
+      "field_accuracy": {
+        "intent": 1.0,
+        "restaurant_name": 1.0,
+        "cuisine_id": 1.0,
+        "location_id": 1.0,
+        "top_k": 1.0,
+        "aspects": 1.0,
+        "reference": 1.0,
+        "positions": 1.0,
+        "actions": 1.0,
+        "review_filter": 1.0,
+        "comparison_names": 1.0
+      },
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "entity_f1": 1.0,
+      "aspect_requested": {
+        "n": 0,
+        "accuracy": 0.0
+      },
+      "reference_requested": {
+        "n": 0,
+        "accuracy": 0.0
+      },
+      "confusion_matrix": {
+        "recommend": {},
+        "details": {},
+        "reviews": {},
+        "locations": {},
+        "cuisines": {},
+        "search": {
+          "search": 2
+        },
+        "unknown": {}
+      },
+      "latency_seconds": {
+        "n": 2,
+        "mean": 0.06566330000032394,
+        "p50": 0.06566330000032394,
+        "p95": 0.07128170000032696,
+        "within_3s": 1.0
+      }
+    }
+  }
+}

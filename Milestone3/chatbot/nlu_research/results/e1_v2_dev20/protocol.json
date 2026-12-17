@@ -1,0 +1,38 @@
+{
+  "dataset_sha256": "b75fa2d1861f1e6dbe244f9f8f1af36db87f472f135fdc1aac8dfa023a23bdf7",
+  "prompt_sha256": "a9b5a52daa29a1f10e56349edc943bd342390f4af3ccdc4cfb4526d4158eca23",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 2048,
+    "num_predict": 256,
+    "seed": 42
+  },
+  "count": 20,
+  "systems": [
+    "E1"
+  ],
+  "prompt_version": "v2",
+  "subset": "dev20",
+  "case_ids": [
+    "B002",
+    "B004",
+    "B009",
+    "B016",
+    "B019",
+    "B023",
+    "B030",
+    "B035",
+    "B036",
+    "B044",
+    "B050",
+    "B053",
+    "B056",
+    "B064",
+    "B073",
+    "B075",
+    "B076",
+    "B081",
+    "B089",
+    "B092"
+  ]
+}

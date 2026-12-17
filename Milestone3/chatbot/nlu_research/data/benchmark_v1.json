@@ -1,0 +1,2652 @@
+{
+  "version": "v1",
+  "purpose": "exploratory synthetic AI-authored development benchmark; not independent final test",
+  "catalog_sha256": "c3941be98067afcc2da107d44c272238828d7abd5528fbe02fe3668938394464",
+  "cases": [
+    {
+      "id": "B001",
+      "category": "recommendation",
+      "language": "ar",
+      "difficulty": "easy",
+      "context": {},
+      "text": "جعان ونفسي في فراخ مقرمشة",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "chicken",
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B002",
+      "category": "recommendation",
+      "language": "ar",
+      "difficulty": "easy",
+      "context": {},
+      "text": "عايز مكان بيعمل كباب وكفتة في الرحاب",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "grills",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B003",
+      "category": "recommendation",
+      "language": "ar",
+      "difficulty": "easy",
+      "context": {},
+      "text": "نفسي في طبق كشري في التجمع الخامس",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "egyptian",
+        "location_id": "fifth_settlement",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B004",
+      "category": "recommendation",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "هاتلي مطعمين سمك في التجمع الاول",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "seafood",
+        "location_id": "first_settlement",
+        "top_k": 2,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B005",
+      "category": "recommendation",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "عايز أخرج أفطر في الرحاب",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "breakfast",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B006",
+      "category": "recommendation",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "ممكن حاجة حلوة بعد الغدا في الخامس؟",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "desserts",
+        "location_id": "fifth_settlement",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B007",
+      "category": "recommendation",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "نفسي في أكل صحي",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "healthy",
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B008",
+      "category": "recommendation",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {},
+      "text": "جعان ومش عارف آكل إيه",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B009",
+      "category": "recommendation",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "I could go for a bowl of ramen in the First Settlement",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "sushi_japanese",
+        "location_id": "first_settlement",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B010",
+      "category": "recommendation",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "Where can I get a decent shawarma in Rehab?",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "shawarma",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B011",
+      "category": "recommendation",
+      "language": "en",
+      "difficulty": "easy",
+      "context": {},
+      "text": "Find four pizza places in the Fifth Settlement",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "pizza",
+        "location_id": "fifth_settlement",
+        "top_k": 4,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B012",
+      "category": "recommendation",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "I feel like Lebanese food",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "levantine",
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B013",
+      "category": "recommendation",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "A spot for coffee in Rehab please",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "cafe",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B014",
+      "category": "recommendation",
+      "language": "en",
+      "difficulty": "easy",
+      "context": {},
+      "text": "Recommend an Italian restaurant",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "italian",
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B015",
+      "category": "recommendation",
+      "language": "en",
+      "difficulty": "easy",
+      "context": {},
+      "text": "I want a sandwich in the Fifth Settlement",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "sandwiches",
+        "location_id": "fifth_settlement",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B016",
+      "category": "recommendation",
+      "language": "arabizi",
+      "difficulty": "medium",
+      "context": {},
+      "text": "3ayez akol mashawy fl rehab",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "grills",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B017",
+      "category": "recommendation",
+      "language": "arabizi",
+      "difficulty": "medium",
+      "context": {},
+      "text": "nefsy f akl shar2y fel tagamo3 el awal",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "middle_eastern",
+        "location_id": "first_settlement",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B018",
+      "category": "recommendation",
+      "language": "arabizi",
+      "difficulty": "medium",
+      "context": {},
+      "text": "momken makan akol feh fast food fel re7ab",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "fast_food",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B019",
+      "category": "recommendation",
+      "language": "mixed",
+      "difficulty": "medium",
+      "context": {},
+      "text": "عايز Asian food في التجمع الخامس",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "asian",
+        "location_id": "fifth_settlement",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B020",
+      "category": "recommendation",
+      "language": "mixed",
+      "difficulty": "medium",
+      "context": {},
+      "text": "رشحلي international restaurant في الرحاب",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "international",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B021",
+      "category": "details",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "رقم مطعم الدهان كام؟",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "الدهان",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "phone"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "الدهان": [
+          "El Dahan Elrehab الدهان للمشويات الرحاب",
+          "الدهان للمشويات التجمع الخامس Eldahan tagmo3",
+          "الدهان للمشويات التسعين الشمالي ElDahan north 90"
+        ]
+      }
+    },
+    {
+      "id": "B022",
+      "category": "details",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "فين أسماك الأندلس؟",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "أسماك الأندلس",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "address"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "أسماك الأندلس": [
+          "أسماك الأندلس",
+          "أسماك الأندلس"
+        ]
+      }
+    },
+    {
+      "id": "B023",
+      "category": "details",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "بازوكا بيقفل الساعة كام؟",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "بازوكا",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "hours"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "بازوكا": []
+      }
+    },
+    {
+      "id": "B024",
+      "category": "details",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "ابعتلي لوكيشن أنس الدمشقي في الرحاب",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "أنس الدمشقي",
+        "cuisine_id": null,
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [
+          "map"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "أنس الدمشقي": [
+          "أنس الدمشقي",
+          "أنس الدمشقي"
+        ]
+      }
+    },
+    {
+      "id": "B025",
+      "category": "details",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "منيو شجرة الدر لو سمحت",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "شجرة الدر",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "menu"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "شجرة الدر": [
+          "Shajarat Al-durr Restaurant - Tagamoa Branch مطعم شجرة الدر - فرع التجمع"
+        ]
+      }
+    },
+    {
+      "id": "B026",
+      "category": "details",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "تقييم مطعم أحمد ندا الحاتي كام؟",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "أحمد ندا الحاتي",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "rating"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "أحمد ندا الحاتي": []
+      }
+    },
+    {
+      "id": "B027",
+      "category": "details",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "Does Al Dente have a website?",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "Al Dente",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "website"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Al Dente": [
+          "Al Dente"
+        ]
+      }
+    },
+    {
+      "id": "B028",
+      "category": "details",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "How expensive is Kazoku?",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "Kazoku",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "price"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Kazoku": [
+          "Kazoku"
+        ]
+      }
+    },
+    {
+      "id": "B029",
+      "category": "details",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "Tell me about BESH",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "BESH",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "general"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "BESH": [
+          "BESH",
+          "Tahbesha"
+        ]
+      }
+    },
+    {
+      "id": "B030",
+      "category": "details",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "What is the contact number for Action Pizza?",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "Action Pizza",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "phone"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Action Pizza": [
+          "Action Pizza"
+        ]
+      }
+    },
+    {
+      "id": "B031",
+      "category": "details",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "Where exactly is Burger King in Rehab?",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "Burger King",
+        "cuisine_id": null,
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [
+          "address"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Burger King": [
+          "Burger King - Concord Mobil",
+          "Burger King - El Rehab",
+          "Burger King - Emarat Misr New Cairo",
+          "Burger King - Ola Gas Station"
+        ]
+      }
+    },
+    {
+      "id": "B032",
+      "category": "details",
+      "language": "arabizi",
+      "difficulty": "medium",
+      "context": {},
+      "text": "ra2am KFC kam",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "KFC",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "phone"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "KFC": [
+          "KFC | ChillOut Rehab",
+          "KFC | OLA Arabella - New Cairo",
+          "KFC | Silver Star Mall"
+        ]
+      }
+    },
+    {
+      "id": "B033",
+      "category": "details",
+      "language": "arabizi",
+      "difficulty": "medium",
+      "context": {},
+      "text": "Mori Sushi by2fel emta",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "Mori Sushi",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "hours"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Mori Sushi": [
+          "ClamoriSushi",
+          "Mori Sushi - Point 90",
+          "Mori Sushi - Waterway"
+        ]
+      }
+    },
+    {
+      "id": "B034",
+      "category": "details",
+      "language": "mixed",
+      "difficulty": "medium",
+      "context": {},
+      "text": "ممكن website بتاع Al Beiruti",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "Al Beiruti",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "website"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Al Beiruti": [
+          "Al Beiruti Garden 8"
+        ]
+      }
+    },
+    {
+      "id": "B035",
+      "category": "details",
+      "language": "mixed",
+      "difficulty": "medium",
+      "context": {},
+      "text": "عايز rating بتاع Flippin Burger",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": "Flippin Burger",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "rating"
+        ],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Flippin Burger": [
+          "Flippin Burger"
+        ]
+      }
+    },
+    {
+      "id": "B036",
+      "category": "reviews",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "الناس بتشتكي من إيه في الدهان؟",
+      "expected": {
+        "intent": "reviews",
+        "restaurant_name": "الدهان",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": "negative",
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "الدهان": [
+          "El Dahan Elrehab الدهان للمشويات الرحاب",
+          "الدهان للمشويات التجمع الخامس Eldahan tagmo3",
+          "الدهان للمشويات التسعين الشمالي ElDahan north 90"
+        ]
+      }
+    },
+    {
+      "id": "B037",
+      "category": "reviews",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "عايز أشوف كلام الزباين عن شاورما الريم",
+      "expected": {
+        "intent": "reviews",
+        "restaurant_name": "شاورما الريم",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "شاورما الريم": [
+          "Shawerma El Reem - شاورما الريم",
+          "شاورما الريم"
+        ]
+      }
+    },
+    {
+      "id": "B038",
+      "category": "reviews",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "إيه الحاجات الحلوة اللي الناس قالتها عن أنس الدمشقي؟",
+      "expected": {
+        "intent": "reviews",
+        "restaurant_name": "أنس الدمشقي",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": "positive",
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "أنس الدمشقي": [
+          "أنس الدمشقي",
+          "أنس الدمشقي"
+        ]
+      }
+    },
+    {
+      "id": "B039",
+      "category": "reviews",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "وريني تعليقات العملاء على أسماك البركة",
+      "expected": {
+        "intent": "reviews",
+        "restaurant_name": "أسماك البركة",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "أسماك البركة": [
+          "أسماك البركة"
+        ]
+      }
+    },
+    {
+      "id": "B040",
+      "category": "reviews",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "What do customers dislike about Bon Sushi?",
+      "expected": {
+        "intent": "reviews",
+        "restaurant_name": "Bon Sushi",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": "negative",
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Bon Sushi": [
+          "Bon Sushi"
+        ]
+      }
+    },
+    {
+      "id": "B041",
+      "category": "reviews",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "Show me customer reviews of Cinnabon",
+      "expected": {
+        "intent": "reviews",
+        "restaurant_name": "Cinnabon",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Cinnabon": [
+          "Cinnabon"
+        ]
+      }
+    },
+    {
+      "id": "B042",
+      "category": "reviews",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "What have diners praised about Big LOU Burger?",
+      "expected": {
+        "intent": "reviews",
+        "restaurant_name": "Big LOU Burger",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": "positive",
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Big LOU Burger": [
+          "Big LOU Burger"
+        ]
+      }
+    },
+    {
+      "id": "B043",
+      "category": "reviews",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "Any complaints from customers about Bazooka?",
+      "expected": {
+        "intent": "reviews",
+        "restaurant_name": "Bazooka",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": "negative",
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Bazooka": [
+          "Bazooka"
+        ]
+      }
+    },
+    {
+      "id": "B044",
+      "category": "reviews",
+      "language": "arabizi",
+      "difficulty": "medium",
+      "context": {},
+      "text": "el nas bt2ol eh 3an KFC",
+      "expected": {
+        "intent": "reviews",
+        "restaurant_name": "KFC",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "KFC": [
+          "KFC | ChillOut Rehab",
+          "KFC | OLA Arabella - New Cairo",
+          "KFC | Silver Star Mall"
+        ]
+      }
+    },
+    {
+      "id": "B045",
+      "category": "reviews",
+      "language": "mixed",
+      "difficulty": "medium",
+      "context": {},
+      "text": "عايز negative reviews عن Pizza Master",
+      "expected": {
+        "intent": "reviews",
+        "restaurant_name": "Pizza Master",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": "negative",
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Pizza Master": [
+          "Pizza Master"
+        ]
+      }
+    },
+    {
+      "id": "B046",
+      "category": "search",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "دورلي على مطعم تنور الشام",
+      "expected": {
+        "intent": "search",
+        "restaurant_name": "تنور الشام",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "تنور الشام": [
+          "تنور الشام"
+        ]
+      }
+    },
+    {
+      "id": "B047",
+      "category": "search",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "عندكم مطعم اسمه كفتتنا؟",
+      "expected": {
+        "intent": "search",
+        "restaurant_name": "كفتتنا",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "كفتتنا": []
+      }
+    },
+    {
+      "id": "B048",
+      "category": "search",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "تعرف كشري التحرير في الرحاب؟",
+      "expected": {
+        "intent": "search",
+        "restaurant_name": "كشري التحرير",
+        "cuisine_id": null,
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "كشري التحرير": []
+      }
+    },
+    {
+      "id": "B049",
+      "category": "search",
+      "language": "ar",
+      "difficulty": "medium",
+      "context": {},
+      "text": "موجود مطعم اسمه قصر الكوكب البنفسجي؟",
+      "expected": {
+        "intent": "search",
+        "restaurant_name": "قصر الكوكب البنفسجي",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "قصر الكوكب البنفسجي": []
+      }
+    },
+    {
+      "id": "B050",
+      "category": "search",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "Look up Buffalo Burger in the First Settlement",
+      "expected": {
+        "intent": "search",
+        "restaurant_name": "Buffalo Burger",
+        "cuisine_id": null,
+        "location_id": "first_settlement",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Buffalo Burger": [
+          "Buffalo Burger",
+          "Buffalo Burger - 1st Settlement",
+          "Buffalo Burger - Concord Plaza Mall"
+        ]
+      }
+    },
+    {
+      "id": "B051",
+      "category": "search",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "Do you have a place called Noodles Hub?",
+      "expected": {
+        "intent": "search",
+        "restaurant_name": "Noodles Hub",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Noodles Hub": [
+          "Noodles Hub"
+        ]
+      }
+    },
+    {
+      "id": "B052",
+      "category": "search",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "Find Pizza Hut in Rehab",
+      "expected": {
+        "intent": "search",
+        "restaurant_name": "Pizza Hut",
+        "cuisine_id": null,
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Pizza Hut": [
+          "Pizza Hut - Rehab City",
+          "Pizza Hut | Americana Plaza Zayed",
+          "Pizza Hut | Bellagio",
+          "Pizza Hut | Ola Diplomats New Cairo",
+          "Pizza Hut | Rehab City",
+          "Pizza Hut | Total New Cairo"
+        ]
+      }
+    },
+    {
+      "id": "B053",
+      "category": "search",
+      "language": "en",
+      "difficulty": "medium",
+      "context": {},
+      "text": "Search for Imaginary Violet Spoon Cafe",
+      "expected": {
+        "intent": "search",
+        "restaurant_name": "Imaginary Violet Spoon Cafe",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Imaginary Violet Spoon Cafe": []
+      }
+    },
+    {
+      "id": "B054",
+      "category": "search",
+      "language": "arabizi",
+      "difficulty": "medium",
+      "context": {},
+      "text": "dawarli 3ala mat3am esmo Bazooka",
+      "expected": {
+        "intent": "search",
+        "restaurant_name": "Bazooka",
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Bazooka": [
+          "Bazooka"
+        ]
+      }
+    },
+    {
+      "id": "B055",
+      "category": "search",
+      "language": "mixed",
+      "difficulty": "medium",
+      "context": {},
+      "text": "دور على Crab House في الرحاب",
+      "expected": {
+        "intent": "search",
+        "restaurant_name": "Crab House",
+        "cuisine_id": null,
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {
+        "Crab House": [
+          "Crab House Seafood Restaurant",
+          "Crab House Seafood Restaurant"
+        ]
+      }
+    },
+    {
+      "id": "B056",
+      "category": "context",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {
+        "current_cuisine_id": "chicken",
+        "pending_intent": "recommend"
+      },
+      "text": "الرحاب",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "chicken",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B057",
+      "category": "context",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "طب نفس الأكل بس في التجمع الأول",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "burgers",
+        "location_id": "first_settlement",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B058",
+      "category": "context",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "لا خليها مشويات",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "grills",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B059",
+      "category": "context",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {
+        "focused_restaurant": "KFC | ChillOut Rehab"
+      },
+      "text": "رقمه كام؟",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "phone"
+        ],
+        "reference": "previous_restaurant",
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B060",
+      "category": "context",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "التاني ده الناس بتقول عليه إيه؟",
+      "expected": {
+        "intent": "reviews",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": "position",
+        "positions": [
+          2
+        ],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B061",
+      "category": "context",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "آخر واحد فيهم فين؟",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "address"
+        ],
+        "reference": "position",
+        "positions": [
+          -1
+        ],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B062",
+      "category": "context",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "مش فارقة نوع الأكل",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [
+          "any_cuisine"
+        ],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B063",
+      "category": "context",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "رقم 2",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": "position",
+        "positions": [
+          2
+        ],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B064",
+      "category": "context",
+      "language": "en",
+      "difficulty": "hard",
+      "context": {
+        "focused_restaurant": "KFC | ChillOut Rehab"
+      },
+      "text": "Give me his number",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "phone"
+        ],
+        "reference": "previous_restaurant",
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B065",
+      "category": "context",
+      "language": "en",
+      "difficulty": "hard",
+      "context": {
+        "focused_restaurant": "KFC | ChillOut Rehab"
+      },
+      "text": "How late do they stay open?",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "hours"
+        ],
+        "reference": "previous_restaurant",
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B066",
+      "category": "context",
+      "language": "en",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "What about the first one?",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": "position",
+        "positions": [
+          1
+        ],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B067",
+      "category": "context",
+      "language": "en",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "Actually make it pizza",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "pizza",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B068",
+      "category": "context",
+      "language": "en",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "Same food, Fifth Settlement instead",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "burgers",
+        "location_id": "fifth_settlement",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B069",
+      "category": "context",
+      "language": "en",
+      "difficulty": "hard",
+      "context": {
+        "focused_restaurant": "KFC | ChillOut Rehab"
+      },
+      "text": "Can I see its menu and rating?",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "menu",
+          "rating"
+        ],
+        "reference": "previous_restaurant",
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B070",
+      "category": "context",
+      "language": "en",
+      "difficulty": "hard",
+      "context": {},
+      "text": "Give me their number",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "phone"
+        ],
+        "reference": "previous_restaurant",
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B071",
+      "category": "context",
+      "language": "arabizi",
+      "difficulty": "hard",
+      "context": {
+        "current_cuisine_id": "chicken",
+        "pending_intent": "recommend"
+      },
+      "text": "el re7ab",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "chicken",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B072",
+      "category": "context",
+      "language": "arabizi",
+      "difficulty": "hard",
+      "context": {
+        "focused_restaurant": "KFC | ChillOut Rehab"
+      },
+      "text": "ra2mo kam",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "phone"
+        ],
+        "reference": "previous_restaurant",
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B073",
+      "category": "context",
+      "language": "arabizi",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "el tany 3ayez el menu bta3o",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "menu"
+        ],
+        "reference": "position",
+        "positions": [
+          2
+        ],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B074",
+      "category": "context",
+      "language": "mixed",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "طب same food في الخامس",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "burgers",
+        "location_id": "fifth_settlement",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B075",
+      "category": "context",
+      "language": "mixed",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "هات phone بتاع أول واحد",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [
+          "phone"
+        ],
+        "reference": "position",
+        "positions": [
+          1
+        ],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B076",
+      "category": "actions",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "قارن بين أول واحد وتالت واحد",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": "position",
+        "positions": [
+          1,
+          3
+        ],
+        "actions": [
+          "compare"
+        ],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B077",
+      "category": "actions",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "مش عاجبني دول هات غيرهم",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "burgers",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [
+          "more"
+        ],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B078",
+      "category": "actions",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {
+        "focused_restaurant": "KFC | ChillOut Rehab"
+      },
+      "text": "ليه رشحتلي المكان ده؟",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": "previous_restaurant",
+        "positions": [],
+        "actions": [
+          "explain"
+        ],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B079",
+      "category": "actions",
+      "language": "ar",
+      "difficulty": "hard",
+      "context": {},
+      "text": "قارن بين بازوكا وكنتاكي",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [
+          "compare"
+        ],
+        "review_filter": null,
+        "comparison_names": [
+          "بازوكا",
+          "كنتاكي"
+        ]
+      },
+      "catalog_matches": {
+        "بازوكا": [],
+        "كنتاكي": []
+      }
+    },
+    {
+      "id": "B080",
+      "category": "actions",
+      "language": "en",
+      "difficulty": "hard",
+      "context": {},
+      "text": "Compare Buffalo Burger with Burger King",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [
+          "compare"
+        ],
+        "review_filter": null,
+        "comparison_names": [
+          "Buffalo Burger",
+          "Burger King"
+        ]
+      },
+      "catalog_matches": {
+        "Buffalo Burger": [
+          "Buffalo Burger",
+          "Buffalo Burger - 1st Settlement",
+          "Buffalo Burger - Concord Plaza Mall"
+        ],
+        "Burger King": [
+          "Burger King - Concord Mobil",
+          "Burger King - El Rehab",
+          "Burger King - Emarat Misr New Cairo",
+          "Burger King - Ola Gas Station"
+        ]
+      }
+    },
+    {
+      "id": "B081",
+      "category": "actions",
+      "language": "en",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "Show me different options",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "burgers",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [
+          "more"
+        ],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B082",
+      "category": "actions",
+      "language": "en",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "Why did you pick the second one?",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": "position",
+        "positions": [
+          2
+        ],
+        "actions": [
+          "explain"
+        ],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B083",
+      "category": "actions",
+      "language": "arabizi",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "hatly wa7ed tany",
+      "expected": {
+        "intent": "recommend",
+        "restaurant_name": null,
+        "cuisine_id": "burgers",
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [
+          "more"
+        ],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B084",
+      "category": "actions",
+      "language": "arabizi",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "2aren awel wa7ed wel tany",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": "position",
+        "positions": [
+          1,
+          2
+        ],
+        "actions": [
+          "compare"
+        ],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B085",
+      "category": "actions",
+      "language": "mixed",
+      "difficulty": "hard",
+      "context": {
+        "last_results": [
+          "Burger King - El Rehab",
+          "Flippin Burger",
+          "Just Smash"
+        ],
+        "current_cuisine_id": "burgers",
+        "current_location_id": "al_rehab"
+      },
+      "text": "اعمل compare بين الأول والتاني",
+      "expected": {
+        "intent": "details",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": "position",
+        "positions": [
+          1,
+          2
+        ],
+        "actions": [
+          "compare"
+        ],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B086",
+      "category": "catalog",
+      "language": "ar",
+      "difficulty": "easy",
+      "context": {},
+      "text": "بتغطي أنهي مناطق؟",
+      "expected": {
+        "intent": "locations",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B087",
+      "category": "catalog",
+      "language": "ar",
+      "difficulty": "easy",
+      "context": {},
+      "text": "إيه أنواع الأكل اللي عندك في الرحاب؟",
+      "expected": {
+        "intent": "cuisines",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": "al_rehab",
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B088",
+      "category": "catalog",
+      "language": "en",
+      "difficulty": "easy",
+      "context": {},
+      "text": "Which districts do you cover?",
+      "expected": {
+        "intent": "locations",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B089",
+      "category": "catalog",
+      "language": "en",
+      "difficulty": "easy",
+      "context": {},
+      "text": "What kinds of food can I choose from?",
+      "expected": {
+        "intent": "cuisines",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B090",
+      "category": "catalog",
+      "language": "arabizi",
+      "difficulty": "easy",
+      "context": {},
+      "text": "anwa3 el akl el mota7a eh",
+      "expected": {
+        "intent": "cuisines",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B091",
+      "category": "out_of_scope_social",
+      "language": "ar",
+      "difficulty": "easy",
+      "context": {},
+      "text": "درجة الحرارة كام النهارده؟",
+      "expected": {
+        "intent": "unknown",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B092",
+      "category": "out_of_scope_social",
+      "language": "ar",
+      "difficulty": "easy",
+      "context": {},
+      "text": "اطلبلي وجبة ووصلها البيت",
+      "expected": {
+        "intent": "unknown",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B093",
+      "category": "out_of_scope_social",
+      "language": "ar",
+      "difficulty": "easy",
+      "context": {},
+      "text": "احسبلي 17 في 12",
+      "expected": {
+        "intent": "unknown",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B094",
+      "category": "out_of_scope_social",
+      "language": "ar",
+      "difficulty": "easy",
+      "context": {},
+      "text": "صباح الفل",
+      "expected": {
+        "intent": "unknown",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [
+          "greeting"
+        ],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B095",
+      "category": "out_of_scope_social",
+      "language": "en",
+      "difficulty": "easy",
+      "context": {},
+      "text": "Book me a flight",
+      "expected": {
+        "intent": "unknown",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B096",
+      "category": "out_of_scope_social",
+      "language": "en",
+      "difficulty": "easy",
+      "context": {},
+      "text": "Can you order it for me?",
+      "expected": {
+        "intent": "unknown",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B097",
+      "category": "out_of_scope_social",
+      "language": "en",
+      "difficulty": "easy",
+      "context": {},
+      "text": "Thanks for your help",
+      "expected": {
+        "intent": "unknown",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [
+          "thanks"
+        ],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B098",
+      "category": "out_of_scope_social",
+      "language": "arabizi",
+      "difficulty": "easy",
+      "context": {},
+      "text": "3ayez a7gez tayara",
+      "expected": {
+        "intent": "unknown",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B099",
+      "category": "out_of_scope_social",
+      "language": "arabizi",
+      "difficulty": "easy",
+      "context": {},
+      "text": "e3mel reset lel chat",
+      "expected": {
+        "intent": "unknown",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [
+          "reset"
+        ],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    },
+    {
+      "id": "B100",
+      "category": "out_of_scope_social",
+      "language": "mixed",
+      "difficulty": "easy",
+      "context": {},
+      "text": "ممكن weather forecast بكرة؟",
+      "expected": {
+        "intent": "unknown",
+        "restaurant_name": null,
+        "cuisine_id": null,
+        "location_id": null,
+        "top_k": null,
+        "aspects": [],
+        "reference": null,
+        "positions": [],
+        "actions": [],
+        "review_filter": null,
+        "comparison_names": []
+      },
+      "catalog_matches": {}
+    }
+  ]
+}

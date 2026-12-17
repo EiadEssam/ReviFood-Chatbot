@@ -1,0 +1,408 @@
+{
+ "conversations": [
+  {
+   "title": "Gradual request in Arabic",
+   "shows": "Keeps each answer, then follows up on one restaurant.",
+   "turns": [
+    {
+     "user": "السلام عليكم",
+     "expect": {
+      "kind": "greeting"
+     }
+    },
+    {
+     "user": "رشحلي مطعم",
+     "expect": {
+      "kind": "ask_cuisine"
+     }
+    },
+    {
+     "user": "إيطالي",
+     "expect": {
+      "kind": "ask_location",
+      "cuisine": "italian"
+     }
+    },
+    {
+     "user": "الرحاب",
+     "expect": {
+      "kind": "recommendations",
+      "location": "al_rehab",
+      "cuisine": "italian",
+      "shown": [
+       "mock-trattoria",
+       "mock-pasta"
+      ]
+     }
+    },
+    {
+     "user": "عايز عنوان أول مطعم",
+     "expect": {
+      "kind": "details",
+      "place": "mock-trattoria",
+      "contains": "Demo Street 4"
+     }
+    },
+    {
+     "user": "وريني الريفيوز بتاعته",
+     "expect": {
+      "kind": "reviews",
+      "place": "mock-trattoria",
+      "contains": "2 مستبعد"
+     }
+    },
+    {
+     "user": "فيه شكاوي؟",
+     "expect": {
+      "kind": "reviews",
+      "place": "mock-trattoria",
+      "contains": "ريفيو واحد"
+     }
+    },
+    {
+     "user": "طب في التجمع الخامس؟",
+     "expect": {
+      "kind": "recommendations",
+      "location": "fifth_settlement",
+      "cuisine": "italian",
+      "shown": [
+       "mock-pasta-fifth"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Unknown restaurant",
+   "shows": "Admits it, asks what is missing, then recommends without a restart.",
+   "turns": [
+    {
+     "user": "إيه رأيك في مطعم أبو خالد؟",
+     "expect": {
+      "kind": "ask_cuisine",
+      "contains": "مش موجود في الداتا"
+     }
+    },
+    {
+     "user": "مشويات",
+     "expect": {
+      "kind": "ask_location",
+      "cuisine": "grills"
+     }
+    },
+    {
+     "user": "التجمع الخامس",
+     "expect": {
+      "kind": "recommendations",
+      "shown": [
+       "mock-grill-fifth"
+      ],
+      "contains": "أبو خالد"
+     }
+    },
+    {
+     "user": "ليه رشحتلي المكان ده؟",
+     "expect": {
+      "kind": "explanation",
+      "place": "mock-grill-fifth"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Unknown restaurant with everything known",
+   "shows": "Does not ask for what the message already says.",
+   "turns": [
+    {
+     "user": "what do you think about Nowhere Grill in fifth settlement?",
+     "expect": {
+      "kind": "recommendations",
+      "cuisine": "grills",
+      "contains": "isn't in our data"
+     }
+    }
+   ]
+  },
+  {
+   "title": "English, with missing data",
+   "shows": "Says when a field is missing and when evidence is thin.",
+   "turns": [
+    {
+     "user": "Best burgers in Fifth Settlement",
+     "expect": {
+      "kind": "recommendations",
+      "shown": [
+       "mock-burger-1",
+       "mock-burger-2",
+       "mock-burger-3"
+      ]
+     }
+    },
+    {
+     "user": "What's the phone number of the second one?",
+     "expect": {
+      "kind": "details",
+      "place": "mock-burger-2",
+      "contains": "not available in our data"
+     }
+    },
+    {
+     "user": "What do people say about the first one?",
+     "expect": {
+      "kind": "reviews",
+      "place": "mock-burger-1",
+      "contains": "evidence is limited"
+     }
+    },
+    {
+     "user": "Compare the first two",
+     "expect": {
+      "kind": "comparison",
+      "contains": "Too few trusted reviews"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Arabizi",
+   "shows": "Understands Franco spelling and answers in Arabic.",
+   "turns": [
+    {
+     "user": "3ayez akl mashweyat fel tagamo3 el 5ames",
+     "expect": {
+      "kind": "recommendations",
+      "location": "fifth_settlement",
+      "cuisine": "grills",
+      "shown": [
+       "mock-grill-fifth"
+      ]
+     }
+    },
+    {
+     "user": "wareny el reviews",
+     "expect": {
+      "kind": "reviews",
+      "place": "mock-grill-fifth"
+     }
+    },
+    {
+     "user": "mawa3eed el mat3am eh",
+     "expect": {
+      "kind": "details",
+      "contains": "1 PM to 3 AM"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Mixed languages",
+   "shows": "Arabic and English in one sentence.",
+   "turns": [
+    {
+     "user": "عايز burger في Fifth Settlement",
+     "expect": {
+      "kind": "recommendations",
+      "cuisine": "burgers"
+     }
+    },
+    {
+     "user": "ممكن ال location بتاع المطعم التاني؟",
+     "expect": {
+      "kind": "details",
+      "place": "mock-burger-2"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Two branches with the same name",
+   "shows": "Asks instead of choosing, and accepts the area as the answer.",
+   "turns": [
+    {
+     "user": "عنوان مشويات الفحم",
+     "expect": {
+      "kind": "ask_which_restaurant",
+      "shown": [
+       "mock-grill-fifth",
+       "mock-grill-rehab"
+      ]
+     }
+    },
+    {
+     "user": "اللي في الرحاب",
+     "expect": {
+      "kind": "details",
+      "place": "mock-grill-rehab",
+      "contains": "السوق التجريبي"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Comparison in steps",
+   "shows": "Collects the two names across several messages.",
+   "turns": [
+    {
+     "user": "Compare restaurants",
+     "expect": {
+      "kind": "ask_comparison"
+     }
+    },
+    {
+     "user": "Demo Trattoria Luna",
+     "expect": {
+      "kind": "ask_comparison",
+      "contains": "Demo Trattoria Luna"
+     }
+    },
+    {
+     "user": "مشويات الفحم",
+     "expect": {
+      "kind": "ask_which_restaurant"
+     }
+    },
+    {
+     "user": "1",
+     "expect": {
+      "kind": "comparison"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Unclear and unsupported areas",
+   "shows": "Separates an unclear area from one outside the project.",
+   "turns": [
+    {
+     "user": "رشحلي مطعم مشويات في المعادي",
+     "expect": {
+      "kind": "unsupported_location",
+      "location": null,
+      "cuisine": "grills"
+     }
+    },
+    {
+     "user": "طب التجمع",
+     "expect": {
+      "kind": "ask_which_location"
+     }
+    },
+    {
+     "user": "الخامس",
+     "expect": {
+      "kind": "recommendations",
+      "location": "fifth_settlement",
+      "cuisine": "grills"
+     }
+    }
+   ]
+  },
+  {
+   "title": "No match, then a wider search",
+   "shows": "Never claims that a kind of restaurant does not exist in reality.",
+   "turns": [
+    {
+     "user": "burgers in rehab",
+     "expect": {
+      "kind": "no_match",
+      "cuisine": "burgers",
+      "contains": "did not collect"
+     }
+    },
+    {
+     "user": "any cuisine",
+     "expect": {
+      "kind": "recommendations",
+      "cuisine": null
+     }
+    }
+   ]
+  },
+  {
+   "title": "Changing one's mind",
+   "shows": "Handles a rejected cuisine and paging.",
+   "turns": [
+    {
+     "user": "رشحلي 2 برجر في التجمع الخامس",
+     "expect": {
+      "kind": "recommendations",
+      "shown": [
+       "mock-burger-1",
+       "mock-burger-2"
+      ]
+     }
+    },
+    {
+     "user": "رشحلي حاجة تانية",
+     "expect": {
+      "kind": "recommendations",
+      "shown": [
+       "mock-burger-3"
+      ]
+     }
+    },
+    {
+     "user": "لا، أنا عايز سمك مش برجر",
+     "expect": {
+      "kind": "recommendations",
+      "cuisine": "seafood",
+      "shown": [
+       "mock-fish"
+      ]
+     }
+    },
+    {
+     "user": "ابدأ من جديد",
+     "expect": {
+      "kind": "reset",
+      "location": null,
+      "cuisine": null
+     }
+    }
+   ]
+  },
+  {
+   "title": "A wish the data cannot answer",
+   "shows": "Admits that distance and price are not applied.",
+   "turns": [
+    {
+     "user": "nearest cheap burgers",
+     "expect": {
+      "kind": "ask_location"
+     }
+    },
+    {
+     "user": "fifth settlement",
+     "expect": {
+      "kind": "recommendations",
+      "contains": "no distance data"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Reference without a list",
+   "shows": "Asks which restaurant is meant when nothing was shown yet.",
+   "turns": [
+    {
+     "user": "عايز رقم تليفونه",
+     "expect": {
+      "kind": "ask_restaurant"
+     }
+    },
+    {
+     "user": "مشويات في الرحاب",
+     "expect": {
+      "kind": "recommendations"
+     }
+    },
+    {
+     "user": "رقم المطعم الخامس",
+     "expect": {
+      "kind": "out_of_range"
+     }
+    }
+   ]
+  }
+ ]
+}

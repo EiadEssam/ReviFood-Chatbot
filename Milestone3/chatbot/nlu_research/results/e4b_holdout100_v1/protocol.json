@@ -1,0 +1,22 @@
+{
+  "dataset_sha256": "b083d1980d2065b8cb219aab524cb7b1ea420a7c09930ea0228d7715a6411cab",
+  "code_sha256": {
+    "engine.py": "1a9c7ed5398c42c9c2bfcffa1158df11918952501f5864341ce27bff59a39d88",
+    "state.py": "89f5e657e6d64476a3d46e31fcd2b94a57884e6560695ec589d9356debd3dd31",
+    "references.py": "86ac0fc5c7c498b8ba053cfab252d85893cb7f0b65a0c867fec72fc1a1ee99c3",
+    "nlu/rules.py": "cc099979a4db422707bdfa6146764e79ba7fa80abb84913ac66530a17aeb5c12",
+    "nlu/cues.py": "014a5d0dc5c8aa5e368e547e2da38d9c58094d834398f83bb5fb19711f24b65c",
+    "nlu/context.py": "3b89d2a11d924d49f0f050a0c7ccd9daecd900d41732a57a5b2eb0e93eb3c1a0",
+    "nlu/lexicon.py": "68e48bd5374920268efdb929c073c384bc4404c2f89ebdf3c035bf4a96bdf3eb",
+    "nlu/semantic_repair_e4b.py": "efb49a1ba146dafc5ee29be37cf7e3e712e8fd856f8643d399bb2233b5245212"
+  },
+  "db_sha256": "ad055206b71b2c67b873569fc7ce3458fb75e745b5ef6f7f205a5e1feb87405b",
+  "model": "qwen3.5:4b",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 2048,
+    "num_predict": 96,
+    "seed": 42
+  },
+  "scope": "AI-authored unseen scenario suite, all turns scored, warmup excluded, no human prose rating"
+}
