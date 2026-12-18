@@ -57,14 +57,14 @@ def _link(url: str | None, label: str) -> str | None:
 def brand(language: str) -> str:
     return (
         '<div class="rv-brand"><div class="rv-mark" dir="ltr">Revi<span>food</span></div>'
-        f'<div class="rv-ai">{text("ai", language)}</div></div>'
+        f'<span class="rv-ai">{text("ai", language)}</span></div>'
     )
 
 
 def hero(language: str) -> str:
     script = f"rv-is-{language}"
     return _line(
-        f"""<div class="rv-hero {script}"><p class="rv-eyebrow">{text("eyebrow", language)}</p>
+        f"""<div class="rv-hero {script}">
         <div class="rv-title" role="heading" aria-level="1">{text("hero_1", language)}
         <br><em>{text("hero_2", language)}</em></div>
         <p class="rv-tagline">{text("tagline", language)}</p></div>"""
@@ -103,8 +103,7 @@ def media(place: RestaurantRecord, language: str, number: int | None = None) -> 
     label = escape(text("illustration", language), quote=True)
     return (
         f'<div class="rv-media {art_class(place.cuisine_id, getattr(place, "title", ""))}" role="img" '
-        f'aria-label="{label}" title="{label}">{image}{badge}'
-        f'<span class="rv-media-label">{label}</span></div>' 
+        f'aria-label="{label}" title="{label}">{image}{badge}</div>'
     )
 
 
@@ -164,7 +163,14 @@ def _where(profile: PlaceProfile, language: str) -> str:
     if profile.rank is not None and profile.place.category_name:
         food = profile.cuisine or profile.place.category_name
     parts = [food, profile.area or text("area_unknown", language)]
+    if profile.place.price:
+        parts.append(profile.place.price)
     items = "".join(f"<span>{_data(part)}</span>" for part in parts if part)
+    phone = (
+        f'<span class="rv-phone"><bdi dir="ltr">{_safe(profile.place.phone)}</bdi></span>'
+        if profile.place.phone
+        else ""
+    )
     closed = (
         text("closed", language)
         if profile.place.permanently_closed
@@ -173,7 +179,7 @@ def _where(profile: PlaceProfile, language: str) -> str:
         else None
     )
     tag = f'<span class="rv-closed">{closed}</span>' if closed else ""
-    return f'<p class="rv-where">{items}{tag}</p>'
+    return f'<p class="rv-where">{items}{phone}{tag}</p>'
 
 
 def in_data(profile: PlaceProfile, language: str) -> str:

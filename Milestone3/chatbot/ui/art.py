@@ -10,7 +10,7 @@ from __future__ import annotations
 from urllib.parse import quote
 import re
 
-LIME, ORANGE, CREAM, DARK = "#D7FA52", "#FF774C", "#F7F6EE", "#111210"
+LIME, ORANGE, CREAM, DARK = "#E5A93C", "#D96B52", "#F5EFE6", "#141210"
 
 
 def _stroke(path: str, color: str, width: int = 7) -> str:

@@ -1,4 +1,4 @@
-﻿place_id,title,location_manual,placed_within_1km,nearest_placed,located_in,address,google_ratings,latitude,longitude,url,note
+place_id,title,location_manual,placed_within_1km,nearest_placed,located_in,address,google_ratings,latitude,longitude,url,note
 ChIJ2xZMeVY9WBQRA7ey6PntQfc,Kazoku,first_settlement,none within 1 km,"Buffalo Burger - 1st Settlement (First, 1.13 km)","Swan Lake, New Cairo","Swan Lake Compound, Second New Cairo, Cairo Governorate 4732401, Egypt",2920,30.0615079,31.437244,https://www.google.com/maps/search/?api=1&query=Kazoku&query_place_id=ChIJ2xZMeVY9WBQRA7ey6PntQfc,unresolved: too_few_nearby_restaurants
 ChIJTcIxRkMjWBQRUQVLOozx6oM,Dainties,first_settlement,"First 23, Fifth 1","Boulevard O1 (First, 0.28 km)",,"Stella, Mohammed Nagib Axis, New Cairo 1, Cairo Governorate 4740301, Egypt",1831,30.0456541,31.4759316,https://www.google.com/maps/search/?api=1&query=Dainties&query_place_id=ChIJTcIxRkMjWBQRUQVLOozx6oM,unresolved: nearby_restaurants_disagree
 ChIJF5Vw75UZWBQRQ2RLlpyMh0A,Casareccio,first_settlement,First 11,"Dukkan Al Mashwiyat (First, 0.75 km)",,"Mostafa kamel axis, el awal, Egypt",1222,30.0767784,31.4530378,https://www.google.com/maps/search/?api=1&query=Casareccio&query_place_id=ChIJF5Vw75UZWBQRQ2RLlpyMh0A,unresolved: too_few_nearby_restaurants
@@ -57,3 +57,35 @@ ChIJWVP2y_AXWBQRN83gRCQnu_Y,Vintage Bar & Lounge,first_settlement,,,Renaissance 
 ChIJnzDm5pAiWBQRb52p08c2Qq8,Mori Sushi - Waterway,first_settlement,,,The Waterway Residential,,,,,,Team decision 2026-12-15: The Waterway Residential is in First Settlement
 ChIJUbuYoZAiWBQRlOWZ_Yzuc14,Qahwa,first_settlement,,,The Waterway Residential,,,,,,Team decision 2026-12-15: The Waterway Residential is in First Settlement
 ChIJdw4-vZAiWBQRIq81P87Dhic,Tamara Lebanese Bistro Waterway,first_settlement,,,The Waterway Residential,,,,,,Team decision 2026-12-15: The Waterway Residential is in First Settlement
+ChIJfxGDWbQZWBQRXG8r9aXewB0,مطعم سناكس الشام,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.03 km from First Settlement cluster
+ChIJVT1cLAIjWBQRdIZEVzkrAiM,Burgerista,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: Carrefour Banafseg (First Settlement)
+ChIJR3Yuhv4ZWBQRmXIhsGDygGs,كبابجي صلاح كفتة,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.20 km from First Settlement cluster
+ChIJG2KFwrIZWBQRCVxekIFIUfQ,شرمب زون فرع التجمع,al_rehab,,,,,,,,,Manual cleanup 2026-12-18: 0.03 km from Rehab cluster (Ahmed Oraby Square)
+ChIJzzuxSQAjWBQR7qhzuEh1bAs,JJ’s Burger,first_settlement,,,St.Roll,,,,,,Manual cleanup 2026-12-18: Leven Square / St.Roll (First Settlement)
+ChIJ_6d7IwAjWBQR05ZcOJv-qOw,Coop,first_settlement,,,Leven Square mall,,,,,,Manual cleanup 2026-12-18: Leven Square mall (First Settlement)
+ChIJexiujlQjWBQR3tbmApC3Ll0,common burgers,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.08 km from First Settlement cluster
+ChIJ4wRtQgAZWBQRRY7MBmUIwFA,La cueva Bakery and coffee,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.07 km from Casareccio (First Settlement)
+ChIJNcQIAAAZWBQRMs_0CrMd-nE,BRGR,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: First Settlement cluster (3FC6+GQ)
+ChIJRQWSAHQZWBQRyS7mHHxuK8M,برجر كنج بنزينه اولاه,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: Ola Gas Station (First Settlement)
+ChIJt49kLAAZWBQRvBCkVjkrBus,Stuffit,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: Sky Mall Moustafa Kamel Axis (First Settlement)
+ChIJmfxWZLslWBQR32oFX4in078,Skew,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: Shades Mall (First Settlement)
+ChIJw0GEbIIZWBQRUTIjnfa_PJk,Sweven cafe and restaurant,al_rehab,,,,,,,,,Manual cleanup 2026-12-18: Gateway Mall (Al Rehab)
+ChIJRTojhtgZWBQR2L9gzOtoGhI,Ozuki Sushi,al_rehab,,,,,,,,,Manual cleanup 2026-12-18: Gateway Mall (Al Rehab)
+ChIJAyAlEWoZWBQR1A8KjN7Sdnc,Quick pick tagamoa,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: Moustafa Kamel Axis (First Settlement)
+ChIJ27V1KUMZWBQRtBmUo_XKc28,Adams Lounge,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: Sky Square mall (First Settlement)
+ChIJ_xlyYgAZWBQRyVL9Svnm0Lw,Xsquare Burger (FUEL UP),first_settlement,,,,,,,,,Manual cleanup 2026-12-18: Fuel Up gas station (First Settlement)
+ChIJt62mAAAjWBQRSO2DnCjevFk,Khabzino,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.01 km from First Settlement cluster
+ChIJ88CfMnMjWBQRE-5TWYCYcXk,Big Daddy,first_settlement,,,Hayati Residence Compound,,,,,,Manual cleanup 2026-12-18: Hayati Residence / Leven Square (First Settlement)
+ChIJ0aJhGwAjWBQRzO17WXNRIBQ,مطعم الريفي,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.09 km from First Settlement cluster
+ChIJ3V2jes89WBQRqQ1PkPxcy98,عم سمير بتاع الفطير,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: Chillout Police Academy (First Settlement)
+ChIJPZ-MJAAjWBQRLOjM_PUmsAo,YUCCA,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.04 km from First Settlement cluster
+ChIJS7VqIxIZWBQRTV3lPGzDW-Y,جزارة و مشويات Butcher One,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.02 km from First Settlement cluster
+ChIJjc2vZZQXWBQR0SOcJP9RprE,Greeko Restaurant,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.01 km from Balcona Cafe (First Settlement)
+ChIJERDwbQAZWBQRBndgAL7-2Ug,فول وفلافل الشرقاوى,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: Moustafa Kamel Axis (First Settlement)
+ChIJE1a3bgAjWBQRW49a1IX4SEE,Daddy's Burger,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: Bellagio (First Settlement)
+ChIJvR_mTagiWBQRQfD_UN4gcgY,El Rehab,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.03 km from First Settlement cluster
+ChIJ0Z1wGQAZWBQRdJXgtULi11o,Dun Grill,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.18 km from Maestri (First Settlement)
+ChIJD-g2adgZWBQRqYyiJhS_vKU,Tipsty New Cairo,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.00 km from First Settlement cluster
+ChIJny1o7DQZWBQRgDiDYhbqsM8,Baladina,al_rehab,,,,,,,,,Manual cleanup 2026-12-18: 0.02 km from Gateway Mall (Al Rehab)
+ChIJOzlNn10jWBQRAbDVrSymr8A,سمكة للماكولات البحرية Samaka seafood,first_settlement,,,,,,,,,Manual cleanup 2026-12-18: 0.06 km from First Settlement cluster
+ChIJuQgyMQAZWBQRsEBuiNC7-ZY,Rino's Pizzeria,first_settlement,,,KODE Sports Club,,,,,,Manual cleanup 2026-12-18: KODE Sports Club (First Settlement)

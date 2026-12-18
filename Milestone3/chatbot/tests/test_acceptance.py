@@ -262,7 +262,7 @@ class RealDataTest(_Chat):
     def test_published_facts(self) -> None:
         self.assertGreater(len(self.service.search_restaurants("papa john")), 1)
         sushi = self.service.recommend_restaurants("al_rehab", "sushi_japanese")
-        self.assertEqual(len(sushi.items), 4)
+        self.assertEqual(len(sushi.items), 5)
         catalog = self.app.engine.catalog
         self.assertFalse(catalog.has_cuisine("healthy", "al_rehab"))
 

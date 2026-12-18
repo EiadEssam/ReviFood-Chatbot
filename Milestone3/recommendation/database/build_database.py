@@ -44,6 +44,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import sys
 from dataclasses import dataclass, field
@@ -100,6 +101,19 @@ NOT_A_RESTAURANT_CATEGORIES = frozenset({
 # Restaurants that stay in the database (with their reviews) but are never
 # recommended. is_recommendable = 0 and exclusion_reason says why.
 NOT_RECOMMENDABLE_CATEGORIES = {"Food court": "food_court"}
+NOT_RECOMMENDABLE_PLACE_IDS = {
+    "ChIJcWmRXZEiWBQRiOretmZJNrU": "not_a_restaurant",  # River Walk Wadi Degla MALL
+    "ChIJs62o5cc8WBQRPjA_XvOcSxk": "not_a_restaurant",  # Dahab New Mall
+    "ChIJ_zW7cUMZWBQR-FGYNcUee1o": "not_a_restaurant",  # طيور شريف وحمادة (poultry shop)
+    "ChIJDaGEkJI9WBQRLiS40tP-tks": "food_court",        # Ola gas station food court
+    "ChIJY8R_LMwZWBQRfNEjMhigD2k": "duplicate",         # Pizza Hut - Rehab City (dup of Pizza Hut | Rehab City)
+}
+# Zero-rating, zero-review duplicate stubs left out of the database entirely.
+EXCLUDED_DUPLICATE_STUB_IDS = frozenset({
+    "ChIJlTR3YAA9WBQRZIKmceYo_CY",  # بيتزا وفطائر الامير (0-rating dup stub)
+    "ChIJUS0SPQA9WBQR4mYKVN52QNE",  # بيتزا وفطائر الامير (0-rating dup stub)
+    "ChIJ71nWHQA9WBQRLB3WE83BvEk",  # أسماك الأندلس (0-rating dup stub)
+})
 MIN_GOOGLE_RATINGS = 5   # fewer Google ratings than this -> too_few_ratings
 
 # Manual location decisions, filled by hand (optional). They win over the
@@ -162,6 +176,29 @@ PREDICTION_LABELS = frozenset({"negative", "neutral", "positive"})
 # Exact markers the sources use for a missing value. Case matters: the
 # pipeline language tag "none" (no language, e.g. emoji only) is a real value.
 _NONE_STRINGS = {"", "None", "NaN", "nan", "null", "NULL"}
+
+
+_INVISIBLE_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\ufeff]")
+_BROKEN_HOTLINE_RE = re.compile(r"^\+20\s*(?:02|20|2)\s*(1[5679]\d{3})$")
+
+
+def strip_invisible(value: Any) -> Any:
+    """Remove invisible bidi/zero-width marks and normalize NBSP in text fields."""
+    value = clean_value(value)
+    if not isinstance(value, str):
+        return value
+    cleaned = _INVISIBLE_RE.sub("", value).replace("\u00a0", " ")
+    cleaned = re.sub(r" {2,}", " ", cleaned).strip()
+    return cleaned or None
+
+
+def normalize_phone(value: Any) -> Any:
+    """Repair 5-digit Egyptian hotlines mangled by Google (e.g. +20 0219066 -> 19066)."""
+    value = clean_value(value)
+    if not isinstance(value, str):
+        return value
+    m = _BROKEN_HOTLINE_RE.match(value.strip())
+    return m.group(1) if m else value
 
 
 def clean_value(value: Any) -> Any:
@@ -283,8 +320,8 @@ def restaurant_row(place: dict[str, Any], source_key: str) -> dict[str, Any]:
         "title": clean_value(place.get("title")),
         "category_name": clean_value(place.get("categoryName")),
         "categories_json": to_json(place.get("categories")),
-        "address": clean_value(place.get("address")),
-        "street": clean_value(place.get("street")),
+        "address": strip_invisible(place.get("address")),
+        "street": strip_invisible(place.get("street")),
         "neighborhood": clean_value(place.get("neighborhood")),
         "city": clean_value(place.get("city")),
         "postal_code": clean_value(place.get("postalCode")),
@@ -300,7 +337,7 @@ def restaurant_row(place: dict[str, Any], source_key: str) -> dict[str, Any]:
         "four_star": to_int(distribution.get("fourStar")) if distribution else None,
         "five_star": to_int(distribution.get("fiveStar")) if distribution else None,
         "price": clean_value(place.get("price")),
-        "phone": clean_value(place.get("phone")),
+        "phone": normalize_phone(place.get("phone")),
         "website": clean_value(place.get("website")),
         "url": clean_value(place.get("url")),
         "menu": clean_value(place.get("menu")),
@@ -468,7 +505,8 @@ class DatabaseBuilder:
                 result.rows_read += 1
                 if not clean_value(place.get("placeId")) or not clean_value(place.get("title")):
                     invalid += 1
-                elif clean_value(place.get("categoryName")) in NOT_A_RESTAURANT_CATEGORIES:
+                elif (clean_value(place.get("categoryName")) in NOT_A_RESTAURANT_CATEGORIES
+                      or place["placeId"] in EXCLUDED_DUPLICATE_STUB_IDS):
                     removed += 1
                     self.removed_places.add(place["placeId"])
                 elif self._insert("restaurants", restaurant_row(place, source.key)):
@@ -492,6 +530,8 @@ class DatabaseBuilder:
         """
         rules = [
             ("closed", "permanently_closed = 1 OR temporarily_closed = 1", ()),
+            *[(reason, "place_id = ?", (place_id,))
+              for place_id, reason in NOT_RECOMMENDABLE_PLACE_IDS.items()],
             *[(reason, "category_name = ?", (category,))
               for category, reason in NOT_RECOMMENDABLE_CATEGORIES.items()],
             ("no_google_rating", "total_score IS NULL OR reviews_count IS NULL", ()),

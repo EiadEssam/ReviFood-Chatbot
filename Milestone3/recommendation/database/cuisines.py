@@ -111,7 +111,7 @@ FAST_FOOD_CATEGORY = "Fast food restaurant"
 NAME_PATTERNS: dict[str, str] = {
     "pizza": r"pizza|بيتزا",
     "burgers": r"burger|برجر|برغر",
-    "chicken": r"chicken|فراخ|دجاج|بروست|broast|wings",
+    "chicken": r"chicken|chickin|فراخ|دجاج|تشيكن|بروست|broast|wings|فروج",
     "shawarma": r"shawarma|shawerma|شاورما|شاورمة|شاورمجي",
     "sushi_japanese": r"sushi|سوشي",
     "seafood": r"\bfish|seafood|سمك|اسماك|أسماك|جمبري|shrimp|crab",

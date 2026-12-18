@@ -157,8 +157,9 @@ def home(app: Application, language: str) -> None:
         st.button(
             text("continue", language), key="chip-continue", on_click=show, args=("chat",)
         )
-    with st.expander(text("under_hood", language)):
-        models_panel(app, language)
+    with st.container(key="footer-meta"):
+        with st.expander(text("under_hood", language)):
+            models_panel(app, language)
 
 
 def models_panel(app: Application, language: str) -> None:
@@ -301,7 +302,7 @@ def data_unavailable(language: str) -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Revifood", page_icon="🍋", layout="centered")
+    st.set_page_config(page_title="Revifood", page_icon="🍽️", layout="centered")
     start_session()
     language = st.session_state.language
     direction = "rtl" if language == "ar" else "ltr"

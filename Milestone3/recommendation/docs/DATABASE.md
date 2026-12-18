@@ -100,6 +100,30 @@ The view `restaurant_sentiment` counts, per restaurant and model version, the *t
 6. **Predictions are joined on `review_id` and `place_id`.** A prediction is stored only when its review is in the database and belongs to the same place, its label is negative / neutral / positive, and `is_uncertain` is 0 or 1. Anything else is skipped and counted in `source_files.notes`. Predictions never change stars, weak labels or text labels.
 7. **No reviewer identity is stored.** Reviewer names, IDs, profile links, photos and review links are dropped.
 
+## Data quality
+
+Check the database after every build:
+
+```
+py -m Milestone3.recommendation.database.quality_check
+```
+
+33 checks across six dimensions (completeness, validity, consistency, uniqueness,
+plausibility, coverage), each with a severity:
+
+- **error**: breaks the chatbot or a team rule (for example a rating outside 1-5, a closed
+  place that is recommendable, a prediction joined to the wrong place). Must be 0; the
+  script exits with code 1 otherwise.
+- **warning**: doubtful information could reach a user (duplicate listings, mangled phone
+  numbers, missing area or cuisine). Review each one; `--strict` also fails on these.
+- **info**: cosmetic or expected (title formatting, branches, `<br>` in review text).
+
+Output: `docs/DATA_QUALITY_REPORT.md` (summary, completeness per field, examples) and
+`data/quality_issues.csv` (every flagged row with its ID; generated, not committed).
+To fix a warning, change the matching manual CSV (`location_manual.csv`,
+`cuisine_manual.csv`, `city_corrections.csv`) or the build rule, rebuild, and run the
+checks again. Raw values in the database are never edited by hand.
+
 ## Known gaps
 
 - **Only 307 of 673 restaurants have reviews in the database** (305 with written reviews). The review collections targeted a subset of restaurants; the others can be ranked only by their Google rating and rating count.
