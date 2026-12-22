@@ -83,6 +83,7 @@ class Cues:
     compare: bool = False
     explain: bool = False
     both: bool = False  # "these two"
+    service: bool = False  # asks for something we do not offer: order, book, pay
     rejects: tuple[str, ...] = ()  # cuisine ids ruled out; set by the engine
 
     @property

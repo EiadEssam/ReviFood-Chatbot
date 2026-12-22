@@ -36,6 +36,7 @@ class ReplyKind(str, Enum):
     UNSUPPORTED_LOCATION = "unsupported_location"
     UNSUPPORTED_CUISINE = "unsupported_cuisine"
     NOT_UNDERSTOOD = "not_understood"
+    UNSUPPORTED_SERVICE = "unsupported_service"
     EMPTY_MESSAGE = "empty_message"
     MESSAGE_TOO_LONG = "message_too_long"
     NOT_CONNECTED = "not_connected"

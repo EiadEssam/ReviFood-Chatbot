@@ -294,6 +294,11 @@ class ChatbotEngine:
         ):
             if flag:
                 return self._say(turn, kind, ResponseStatus.SUCCESS)
+        if cues.service:
+            return replace(
+                self._say(turn, ReplyKind.UNSUPPORTED_SERVICE, ResponseStatus.UNSUPPORTED),
+                pending=turn.state.pending_intent,
+            )
         return replace(
             self._say(turn, ReplyKind.NOT_UNDERSTOOD, ResponseStatus.INVALID_INPUT),
             pending=turn.state.pending_intent,

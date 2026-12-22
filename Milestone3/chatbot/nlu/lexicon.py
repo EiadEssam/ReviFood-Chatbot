@@ -266,7 +266,7 @@ ANY_CUISINE = _split(
 UNSURE = _split("مش عارف|مش عارفة|معرفش|مش متأكد|i don't know|don't know|not sure|no idea|msh 3aref|mesh 3aref|ma3rafsh")
 PLAIN_NO = frozenset({"لا", "لاء", "لا شكرا", "no", "nope", "la", "la2"})
 PRONOUNS = _split(
-    "بتاعه|بتاعته|بتاعها|بتاعتها|بتاعهم|بتوعه|بتوعهم|عنه|عنها|عنهم|عنده|عندها|عندهم|فيهم|ده|دي|دا|هناك|نفسه"
+    "بتاعه|بتاعته|بتاعها|بتاعتها|بتاعهم|بتوعه|بتوعهم|عنه|عنها|عنهم|منه|منها|منهم|عنده|عندها|عندهم|فيهم|ده|دي|دا|هناك|نفسه"
     "|it|its|it's|his|her|him|their|they|them|this one|that one|this place|that place|there"
     "|this restaurant|that restaurant|same one|bta3o|beta3o|bta3to|beta3to|betaa3o"
     "|bta3ha|3ando|3anhom|dah"
@@ -310,6 +310,12 @@ UNAPPLIED_FILTERS: dict[str, tuple[str, ...]] = {
     "delivery": _split("توصيل|دليفري|delivery|deliver"),
     "open_now": _split("فاتح دلوقتي|مفتوح دلوقتي|open now|fate7 delwa2ty"),
     "distance": _split("قريب مني|قريب|اقرب|جنبي|near me|nearest|closest|nearby|gambi|2oryb"),
+    "ingredients": _split(
+        "without cheese|no cheese|without onions|no onions|without garlic|no garlic|without sauce|no sauce"
+        "|without meat|no meat|without nuts|no nuts|extra spicy|extra cheese|gluten free|gluten-free|dairy free|lactose free"
+        "|من غير جبنة|من غير جبن|بدون جبنة|بدون جبن|من غير بصل|بدون بصل|من غير ثوم|بدون ثوم|من غير صوص|بدون صوص"
+        "|من غير لحمة|بدون لحمة|من غير مكسرات|بدون مكسرات|حار اوي|زيادة جبنة|خالي من الجلوتين|من غير لاكتوز"
+    ),
     "setting": _split("عائلي|عائلية|للعائلات|اطفال|رومانسي|هادي|اوت دور|family|kids|romantic|outdoor|quiet"),
 }  # fmt: skip
 

@@ -15,8 +15,9 @@ from .semantic_repair_e4b import SemanticRepair as Previous
 _ALT = re.compile(r'\b(?:other|different|additional|extra|more|another|alternative[s]?)\b|(?:غير\s+(?:المطاعم|الاماكن|الاختيارات|دول)|اضافي[هة]?|تاني[هة]?|اخر[ىي]?)|\b(?:tanya|tania|tany|ghair|gheir)\b', re.I)
 _LIST = re.compile(r'\b(?:restaurants?|places?|options?|spots?|joints?|picks?|recommendations?|mata3em|mataem|mat3am|suggest)\b|مطاعم|اماكن|اختيارات|ترشيحات|اقتراحات', re.I)
 _NEG = re.compile(r'\b(?:neither|nor|other than|apart from|besides|except|without|avoid|skip|not|no|balash|msh|mesh)\b|بلاش|مش\s+عاي[ز]|من غير|بدون|غير', re.I)
-_DELIVERY = re.compile(r'(?:\b(?:order|deliver)\b.{0,45}\b(?:for me|to me|to my|my home|my address|my house)\b|\b(?:can you|could you|please)\s+(?:order|deliver|send)\b.{0,30}\b(?:food|a meal|an order)\b|\bpay\b.{0,35}\bbill\b|اطلب\s*لي|ابعت\s*لي\s*(?:اوردر|طلب|وجبه))',re.I)
+_DELIVERY = re.compile(r'(?:\b(?:order|get|bring|deliver)\s+(?:me|us)\b|\b(?:order|deliver)\b.{0,45}\b(?:for me|to me|to my|my home|my address|my house)\b|\b(?:can you|could you|please)\s+(?:order|deliver|send)\b.{0,30}\b(?:food|a meal|an order)\b|\bpay\b.{0,35}\bbill\b|اطلب\s*لي|ابعت\s*لي\s*(?:اوردر|طلب|وجبه))',re.I)
 _RESET = re.compile(r'^(?:(?:please|لو سمحت)\s+)?(?:ابد[اأ]\s+من\s+الاول|نبد[اأ]\s+من\s+جديد|start over|reset(?: the chat)?|new chat|restart)$',re.I)
+_NOT_THIS = re.compile(r'(?:\b(?:غير|بدل)\s+(?:ال)?(?:اكل|نوع)\s+(?:ده|دا|دي)\b|\b(?:other than|different from|instead of|not)\s+(?:this|that)(?:\s+(?:food|cuisine|type|kind))?\s*$|\bdifferent\s+(?:food|cuisine|type of food)\b|\bsomething\s+different\b)',re.I)
 _WEB = re.compile(r'موقع.{0,30}(?:النت|انترنت)|\bwebsite\b|ويب\s*سايت',re.I)
 _ADDR = re.compile(r'\b(?:3enwan|3nwan|enwan)(?:o|oh|ha|hom)?\b|\bwhere\b.{0,20}\b(?:exactly|is it)\b|فين\s+بالضبط',re.I)
 _POS = re.compile(r'مدح|عجب\s+الناس|\b(?:praise|compliments|liked most|like about)\b',re.I)
@@ -40,7 +41,11 @@ class SemanticRepair(Previous):
         if _RESET.fullmatch(text):
             return done(result(IntentName.UNKNOWN,location_id=None,cuisine_id=None,top_k=None),Cues(reset=True),'reset_repair')
         if _DELIVERY.search(text):
-            return done(result(IntentName.UNKNOWN,location_id=None,cuisine_id=None,top_k=None),Cues(),'unsupported_service')
+            return done(result(IntentName.UNKNOWN,location_id=None,cuisine_id=None,top_k=None),Cues(service=True),'unsupported_service')
+        # "Other than this food": drop the cuisine we are on, keep the area.
+        if (_NOT_THIS.search(text) and state.current_cuisine_id and state.current_location_id
+                and not locs and not ids and not cues.aspects and not cues.compare and not cues.explain):
+            return done(result(IntentName.RECOMMEND,cuisine_id=None),replace(cues,rejects=(state.current_cuisine_id,),any_cuisine=True,more=False,ordinals=(),pronoun=False),'exclude_current_cuisine')
         if _OUTSIDE.find(tokenize(message)):
             return super().repair(message,state,memory,raw,cues)
         # Resolve numeric list references, never use a number as a place name.

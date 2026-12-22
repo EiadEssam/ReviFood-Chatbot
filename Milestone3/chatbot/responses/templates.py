@@ -19,6 +19,7 @@ _FILTER_NAMES = {
     "open_now": ("المفتوح دلوقتي", "open now"),
     "distance": ("القرب منك", "distance from you"),
     "setting": ("نوع القعدة", "setting"),
+    "ingredients": ("المكونات", "ingredients"),
 }
 _ASPECT_NAMES = {
     "address": ("العنوان", "Address"),
@@ -85,6 +86,14 @@ class TemplateResponder:
             "مش متأكد إني فهمتك. قولي نوع الأكل والمنطقة، أو اسم مطعم عايز تعرف عنه.",
             "I'm not sure I understood. Tell me a food and an area, or the name of a "
             "restaurant you want to know about.",
+        )
+
+    def _unsupported_service(self, f: Facts) -> str:
+        return _pick(
+            f,
+            "مقدرش أطلب أكل أو أحجز أو أدفع، أنا بس بساعدك تختار. قولي نوع الأكل والمنطقة وأرشحلك.",
+            "I can't place orders, book or pay. I only help you choose. Tell me a food and an "
+            "area and I'll suggest places.",
         )
 
     def _empty_message(self, f: Facts) -> str:
