@@ -27,7 +27,15 @@ from ..contracts import (
     ReviewRecord,
 )
 from .catalog import Catalog
-from .evidence import EvidenceReader, PlaceProfile, RankFacts, filter_reviews, review_text
+from .evidence import (
+    EvidenceReader,
+    PlaceProfile,
+    RankFacts,
+    filter_reviews,
+    group_by_opinion,
+    review_text,
+    unique_texts,
+)
 from .nlu.context import contextualize, wants_any_cuisine
 from .nlu.cues import Cues, read_cues
 from .nlu.lexicon import BOTH, COMPARE, FILLERS
@@ -650,14 +658,18 @@ class ChatbotEngine:
         basis = None
         if wanted and reviews:
             shown, basis = filter_reviews(reviews, wanted)
-        shown = tuple(r for r in shown if review_text(r))
+        shown = unique_texts(tuple(r for r in shown if review_text(r)))
+        if not wanted and profile.sentiment.enough:
+            shown = group_by_opinion(shown)
         low_star: tuple[ReviewRecord, ...] = ()
         if wanted == "negative" and basis == "predictions":
             # The customer's stars are separate evidence the model may have missed.
-            low_star = tuple(
+            listed = {review_text(r).casefold() for r in shown}
+            low_star = unique_texts(tuple(
                 r for r in reviews
-                if review_text(r) and r not in shown and r.original_rating in (1, 2)
-            )  # fmt: skip
+                if review_text(r) and review_text(r).casefold() not in listed
+                and r.original_rating in (1, 2)
+            ))  # fmt: skip
         return self._say(
             turn, ReplyKind.REVIEWS, ResponseStatus.SUCCESS, restaurant=record,
             profiles=(profile,), reviews=shown + low_star, low_star=len(low_star),

@@ -19,7 +19,13 @@ from Milestone3.chatbot.adapters.mock import (
     DemoRecommendationService,
 )
 from Milestone3.chatbot.evaluation.conversations import load, run
-from Milestone3.chatbot.evidence import SentimentSummary, filter_reviews, summarize
+from Milestone3.chatbot.evidence import (
+    SentimentSummary,
+    filter_reviews,
+    group_by_opinion,
+    summarize,
+    unique_texts,
+)
 from Milestone3.chatbot.responses import Facts, ReplyKind, TemplateResponder, find_violations
 from Milestone3.contracts import (
     ChatbotResponse,
@@ -194,6 +200,33 @@ class EvidenceTest(unittest.TestCase):
             "negative",
         )
         self.assertEqual(([r.review_id for r in kept], basis), (["r2"], "predictions"))
+
+    def test_reviews_are_grouped_with_both_sides_first(self) -> None:
+        good, bad = SentimentLabel.POSITIVE, SentimentLabel.NEGATIVE
+        grouped = group_by_opinion(
+            [
+                review(1, 5, good),
+                review(2, 5, good),
+                review(3, 5, good),
+                review(4, 1, good),  # contradicts its stars
+                review(5, 1, bad),
+                review(6, 1, bad, uncertain=True),
+            ]
+        )
+        self.assertEqual(
+            [r.review_id for r in grouped], ["r1", "r2", "r5", "r3", "r4", "r6"]
+        )
+
+    def test_filtered_reviews_never_contradict_their_stars(self) -> None:
+        kept, _ = filter_reviews(
+            [review(1, 1, SentimentLabel.POSITIVE), review(2, 5, SentimentLabel.POSITIVE)],
+            "positive",
+        )
+        self.assertEqual([r.review_id for r in kept], ["r2"])
+
+    def test_repeated_text_is_listed_once(self) -> None:
+        kept = unique_texts([review(1, 5, text="Great"), review(2, 4, text="great")])
+        self.assertEqual([r.review_id for r in kept], ["r1"])
 
     def test_stars_are_used_only_without_predictions(self) -> None:
         kept, basis = filter_reviews([review(1, 1), review(2, 5)], "negative")

@@ -110,6 +110,40 @@ def summarize(reviews: Sequence[ReviewRecord]) -> SentimentSummary:
     )
 
 
+def unique_texts(reviews: Sequence[ReviewRecord]) -> tuple[ReviewRecord, ...]:
+    """Drop a text already seen in this list, keeping the first one.
+
+    The dataset's duplicate flag is not used: it also marks every copy of a short
+    comment that different restaurants received.
+    """
+    seen: dict[str, ReviewRecord] = {}
+    for review in reviews:
+        seen.setdefault(review_text(review).casefold(), review)
+    return tuple(seen.values())
+
+
+def group_by_opinion(
+    reviews: Sequence[ReviewRecord], lead: int = 2
+) -> tuple[ReviewRecord, ...]:
+    """Liked, then disliked, then the rest; each group keeps its order.
+
+    The first ``lead`` of both opinions come first, so the reviews shown before
+    "show more" never hold one side only. A label that contradicts the stars,
+    or is not trusted, belongs to the rest.
+    """
+    groups: dict[SentimentLabel | None, list[ReviewRecord]] = {
+        SentimentLabel.POSITIVE: [], SentimentLabel.NEGATIVE: [], None: [],
+    }  # fmt: skip
+    for review in reviews:
+        prediction = review.predicted_sentiment
+        clear = is_trusted(prediction) and not contradicts_stars(review)
+        groups[prediction.label if clear and prediction else None].append(review)
+    liked, disliked, rest = groups.values()
+    return (
+        *liked[:lead], *disliked[:lead], *liked[lead:], *disliked[lead:], *rest
+    )  # fmt: skip
+
+
 def filter_reviews(
     reviews: Sequence[ReviewRecord], wanted: str
 ) -> tuple[tuple[ReviewRecord, ...], str]:
@@ -127,6 +161,7 @@ def filter_reviews(
             if is_trusted(r.predicted_sentiment)
             and r.predicted_sentiment is not None
             and r.predicted_sentiment.label is label
+            and not contradicts_stars(r)
         )
         return kept, "predictions"
     stars = (1, 2) if wanted == "negative" else (4, 5)
