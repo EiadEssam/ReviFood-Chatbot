@@ -180,16 +180,31 @@
   margin: 0;
 }
 
-/* Chat Input */
+/* Chat Input
+   DOM: stChatInput > box > [uploader slot, text area, counter slot, button wrapper].
+   The box itself is the flex row, so in Arabic (rtl) the text starts on the right and
+   the send button lands on the left, with no special-casing. */
 .stApp [data-testid="stChatInput"] {
   background: transparent;
 }
 
+/* The box: one flex row on a single surface with a clear border */
 .stApp [data-testid="stChatInput"] > div {
-  background: var(--card);
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-height: 3.6rem;
+  padding: 0;
+  overflow: hidden;
+  background: var(--raised);
   border: 1.5px solid var(--line-strong);
   border-radius: 18px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
   transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.stApp [data-testid="stChatInput"] > div:hover {
+  border-color: var(--muted);
 }
 
 .stApp [data-testid="stChatInput"] > div:focus-within {
@@ -197,11 +212,41 @@
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+/* Unused slots: the file-upload area (first child) and the character-counter slot */
+.stApp [data-testid="stChatInput"] > div > div:first-child,
+.stApp [data-testid="stChatInput"] > div > div:has(> [data-testid="InputInstructions"]) {
+  display: none;
+}
+
+/* Text area: fills the row, vertically centred, on a transparent surface */
+.stApp [data-testid="stChatInput"] [data-baseweb="textarea"],
+.stApp [data-testid="stChatInput"] [data-baseweb="base-input"] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.stApp [data-testid="stChatInput"] [data-baseweb="textarea"] {
+  flex: 1 1 0;
+  align-self: center;
+  min-width: 0;
+  padding-inline: 1rem 0.5rem;
+}
+
+.stApp [data-testid="stChatInput"] [data-baseweb="base-input"] {
+  width: 100%;
+}
+
 .stApp [data-testid="stChatInput"] textarea {
+  width: 100%;
+  text-align: start;
+  background: transparent !important;
   color: var(--text);
   caret-color: var(--accent);
   font-size: 1.02rem;
-  background: transparent;
+  min-height: 2.4rem;
+  padding-block: 0.55rem;
+  padding-inline: 0;
 }
 
 .stApp [data-testid="stChatInput"] textarea::placeholder {
@@ -209,30 +254,98 @@
   opacity: 1;
 }
 
-.stApp [data-testid="stChatInput"] button {
-  background: var(--accent);
-  color: var(--bg);
-  border-radius: 12px;
+/* Send button: full height of the box, flush with its edge, fully solid */
+.stApp [data-testid="stChatInput"] > div > div:last-child {
+  display: flex;
+  flex: 0 0 auto;
+  align-self: stretch;
+  padding: 0;
 }
 
-.stApp [data-testid="stChatInput"] button:disabled {
-  background: var(--accent);
+.stApp [data-testid="stChatInput"] button {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: var(--accent) !important;
   color: var(--bg);
-  opacity: 0.55;
+  border: 0;
+  border-radius: 0;
+  border-start-end-radius: 16px;
+  border-end-end-radius: 16px;
+  box-shadow: none;
+  opacity: 1;
+  transition: background-color 140ms ease;
+}
+
+.stApp [data-testid="stChatInput"] button:hover:not(:disabled) {
+  background: #f0b94f !important;
+}
+
+/* Empty box: a solid, darker amber instead of a see-through button */
+.stApp [data-testid="stChatInput"] button:disabled {
+  background: #8f6f2b !important;
+  opacity: 1;
+  cursor: default;
 }
 
 .stApp [data-testid="stChatInput"] button svg {
+  width: 1.2rem;
+  height: 1.2rem;
   fill: var(--bg);
   color: var(--bg);
 }
 
 .stApp [class*="st-key-home-input"] [data-testid="stChatInput"] > div {
+  min-height: 3.9rem;
   border-radius: 20px;
-  padding: 0.45rem 0.55rem;
+}
+
+.stApp [class*="st-key-home-input"] [data-testid="stChatInput"] button {
+  width: 3.7rem;
+  border-start-end-radius: 18px;
+  border-end-end-radius: 18px;
 }
 
 .stApp [class*="st-key-home-input"] [data-testid="stChatInput"] textarea {
   font-size: 1.12rem;
+}
+
+/* Thinking indicator */
+.stApp .rv-typing {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  color: var(--quiet);
+}
+
+.stApp .rv-dots {
+  display: inline-flex;
+  gap: 0.28rem;
+}
+
+.stApp .rv-dots i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: rv-bounce 1.1s infinite ease-in-out;
+}
+
+.stApp .rv-dots i:nth-child(2) { animation-delay: 0.16s; }
+.stApp .rv-dots i:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes rv-bounce {
+  0%, 70%, 100% { opacity: 0.3; transform: translateY(0); }
+  35% { opacity: 1; transform: translateY(-0.28rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stApp .rv-dots i { animation: none; opacity: 0.8; }
 }
 
 /* Chips & Starter Actions */

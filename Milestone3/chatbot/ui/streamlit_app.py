@@ -16,7 +16,6 @@ import streamlit as st
 
 from ...contracts import ReviewRecord
 from .. import Application, TurnResult, create_application, new_conversation
-from ..engine import MAX_MESSAGE_LENGTH
 from ..evidence import PlaceProfile
 from ..responses import ReplyKind
 from ..state import PlaceRef, set_language_preference
@@ -27,6 +26,29 @@ from .strings import HOME_CUISINES, text
 logger = logging.getLogger(__name__)
 STYLES = Path(__file__).with_name("styles.css")
 REVIEWS_SHOWN = 4
+# Arabic prompt box. Streamlit lays this row out left-to-right even on a right-to-left
+# page, so the send button is pinned to the physical left edge instead and the text
+# gets matching space on the left. Physical properties on purpose.
+ARABIC_INPUT = """
+.stApp [data-testid="stChatInput"] > div { position: relative; }
+.stApp [data-testid="stChatInput"] > div > div:last-child {
+  position: absolute; top: 0; bottom: 0; left: 0; right: auto;
+}
+.stApp [data-testid="stChatInput"] button {
+  border-radius: 0;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+.stApp [class*="st-key-home-input"] [data-testid="stChatInput"] button {
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
+}
+.stApp [data-testid="stChatInput"] [data-baseweb="textarea"] {
+  padding-left: 3.9rem;
+  padding-right: 1rem;
+}
+.stApp [data-testid="stChatInput"] textarea { direction: rtl; text-align: right; }
+"""
 K = ReplyKind
 
 
@@ -81,6 +103,27 @@ def send(app: Application, message: str) -> None:
     remember(message, app.engine.converse(message, st.session_state.conversation))
 
 
+def queue(message: str) -> None:
+    """Button callback: only record the message. The next run answers it, so the
+    page can show the message and a thinking indicator while the model works."""
+    st.session_state.pending = message
+    st.session_state.view = "chat"
+
+
+def answer_pending(app: Application, language: str, message: str) -> None:
+    """Draw the conversation so far, the new message and a typing indicator, then
+    answer. Nothing clickable is drawn, so a second click cannot interrupt."""
+    for index, (said, result) in enumerate(st.session_state.turns):
+        with st.container(key=f"conversation-turn-{index}"):
+            show_turn(app, index, said, result)
+    html(ui.user_message(message))
+    waiting = st.empty()
+    waiting.markdown(ui.typing(text("thinking", language), language), unsafe_allow_html=True)
+    send(app, message)
+    waiting.empty()
+    st.rerun()
+
+
 def open_place(app: Application, action: str, profile: PlaceProfile) -> None:
     """A button on a restaurant. ``choose`` answers an open "which one?"."""
     state, language = st.session_state.conversation, st.session_state.language
@@ -114,10 +157,11 @@ def header(language: str) -> None:
 
 
 def ask(app: Application, language: str, placeholder: str, key: str) -> None:
-    prompt = st.chat_input(placeholder, key=key, max_chars=MAX_MESSAGE_LENGTH)
+    # No max_chars: its "x/500" counter is drawn over the text, worst in Arabic.
+    # The engine enforces MAX_MESSAGE_LENGTH and answers with a friendly reply.
+    prompt = st.chat_input(placeholder, key=key)
     if prompt:
-        with st.spinner(text("thinking", language)):
-            send(app, prompt)
+        queue(prompt)
         st.rerun()
 
 
@@ -142,15 +186,15 @@ def home(app: Application, language: str) -> None:
             for cuisine_id, english, arabic in HOME_CUISINES
             if app.engine.catalog.has_cuisine(cuisine_id)
         ),
-        partial(send, app),
+        queue,
     )
     for column, name in zip(st.columns(3), ("find", "real", "versus")):
         with column:
             st.button(
                 text(name, language),
                 key=f"go-{name}",
-                on_click=send,
-                args=(app, text(f"{name}_says", language)),
+                on_click=queue,
+                args=(text(f"{name}_says", language),),
             )
             html(ui.note(text(f"{name}_note", language)))
     if st.session_state.turns:
@@ -280,7 +324,7 @@ def quick_replies(result: TurnResult) -> tuple[str, ...]:
     if facts.kind in (K.DETAILS, K.EXPLANATION, K.REVIEWS) and facts.profile:
         ask_more = facts.profile.written_reviews and facts.review_filter != "negative"
         return (*((say("complaints"),) if ask_more else ()), say("another"))
-    if facts.kind in (K.GREETING, K.HELP, K.NOT_UNDERSTOOD, K.THANKS, K.RESET):
+    if facts.kind in (K.GREETING, K.HELP, K.NOT_UNDERSTOOD, K.UNSUPPORTED_SERVICE, K.THANKS, K.RESET):
         return (say("find_says"), say("real_says"), say("versus_says"))
     return ()
 
@@ -291,7 +335,7 @@ def chat(app: Application, language: str) -> None:
         with st.container(key=f"conversation-turn-{index}"):
             show_turn(app, index, message, result)
     if turns:
-        chips(f"turn{len(turns)}", quick_replies(turns[-1][1]), partial(send, app))
+        chips(f"turn{len(turns)}", quick_replies(turns[-1][1]), queue)
     ask(app, language, text("reply", language), "chat-prompt")
 
 
@@ -309,7 +353,8 @@ def main() -> None:
     html(
         f"<style>{STYLES.read_text(encoding='utf-8')}\n{art_css()}\n"
         '.stApp [data-testid="stMainBlockContainer"], '
-        f'.stApp [data-testid="stChatInput"] {{ direction: {direction}; }}</style>'
+        f'.stApp [data-testid="stChatInput"] {{ direction: {direction}; }}\n'
+        f"{ARABIC_INPUT if language == 'ar' else ''}</style>"
     )
     mode = "mock" if os.environ.get("REVIFOOD_MODE") == "mock" else "real"
     header(language)
@@ -322,6 +367,10 @@ def main() -> None:
         return
     if mode == "mock":
         html(ui.mock_banner(language))
+    pending = st.session_state.pop("pending", None)
+    if pending is not None:
+        answer_pending(app, language, pending)
+        return
     if st.session_state.view == "chat" and st.session_state.turns:
         chat(app, language)
     else:

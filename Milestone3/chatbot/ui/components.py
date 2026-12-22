@@ -89,6 +89,16 @@ def bot_message(message: str, language: str) -> str:
     return f'<div class="rv-bot" dir="{direction}">{_safe(message)}</div>'
 
 
+def typing(label: str, language: str) -> str:
+    """Bot bubble with animated dots, shown while the model is working."""
+    direction = "rtl" if language == "ar" else "ltr"
+    return (
+        f'<div class="rv-bot rv-typing" dir="{direction}" role="status" aria-live="polite">'
+        f'<span class="rv-dots"><i></i><i></i><i></i></span>'
+        f'<span class="rv-typing-label">{_safe(label)}</span></div>'
+    )
+
+
 # Restaurants --------------------------------------------------------------------
 
 
