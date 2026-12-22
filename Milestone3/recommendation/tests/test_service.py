@@ -25,7 +25,12 @@ from Milestone3.contracts import (
 from Milestone3.recommendation.database import build_database as bd
 from Milestone3.recommendation.database import cuisines
 from Milestone3.recommendation.ranking import RankingConfig
-from Milestone3.recommendation.service import SQLiteRecommendationService, normalize_name
+from Milestone3.recommendation.service import (
+    SQLiteRecommendationService,
+    levenshtein,
+    normalize_name,
+    typo_distance,
+)
 
 # place_id, title, location_id, cuisine_id, is_fast_food, rating, count, recommendable
 PLACES = [
@@ -234,6 +239,17 @@ class ServiceTests(unittest.TestCase):
             self.s.search_restaurants("  ")
         with self.assertRaises(UnsupportedIdentifierError):
             self.s.search_restaurants("pizza", "Mars")
+
+    def test_levenshtein(self):
+        self.assertEqual(levenshtein("kitten", "sitting"), 3)
+        self.assertEqual(levenshtein("", "abc"), 3)
+
+    def test_typo_distance(self):
+        self.assertEqual(typo_distance("macdonals", "mcdonalds rehab city"), 2)
+        self.assertEqual(typo_distance("shakur", "shakour grill"), 1)
+        self.assertEqual(typo_distance("shajarat aldor", "shajarat al durr"), 2)
+        self.assertIsNone(typo_distance("kfd", "kfc"))  # too short to guess
+        self.assertIsNone(typo_distance("burger", "pizza hut"))
 
     def test_normalize_name(self):
         self.assertEqual(normalize_name("  Café  Papa-John's "), "cafe papa johns")

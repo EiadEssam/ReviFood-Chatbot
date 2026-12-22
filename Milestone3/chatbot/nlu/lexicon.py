@@ -152,6 +152,9 @@ NARROWER_FOODS = (
 BRAND_SPELLINGS: dict[str, str] = {
     "كنتاكي": "KFC", "kentucky": "KFC", "كي اف سي": "KFC",
     "ماكدونالدز": "McDonald's", "ماكدونالز": "McDonald's", "ماك": "McDonald's", "mac": "McDonald's",
+    "مكدونالدز": "McDonald's", "ماكدونالد": "McDonald's", "مكدونالد": "McDonald's",
+    "macdonals": "McDonald's", "macdonalds": "McDonald's", "macdonald's": "McDonald's",
+    "macdonald": "McDonald's", "mcdonals": "McDonald's", "mcdonald": "McDonald's",
     "بيتزا هت": "Pizza Hut", "هارديز": "Hardee's", "بافلو برجر": "Buffalo Burger",
     "بافلو": "Buffalo Burger", "بازوكا": "Bazooka", "برجر كينج": "Burger King",
     "برجر كنج": "Burger King", "بابا جونز": "Papa John", "دومينوز": "Domino's",

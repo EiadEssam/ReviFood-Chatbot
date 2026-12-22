@@ -104,6 +104,42 @@ def normalize_name(text: str) -> str:
     return " ".join(_NOT_WORD.sub(" ", text).split())
 
 
+def levenshtein(a: str, b: str) -> int:
+    """Fewest single-letter insertions, deletions and replacements from a to b."""
+    previous = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        current = [i]
+        for j, y in enumerate(b, 1):
+            current.append(min(previous[j] + 1, current[-1] + 1, previous[j - 1] + (x != y)))
+        previous = current
+    return previous[-1]
+
+
+def typo_distance(query: str, title: str) -> Optional[int]:
+    """How far a misspelled name is from a run of words in the title, or None.
+
+    Both are normalized. Short names must be exact; 5 to 7 letters allow one
+    mistake, longer names two. The first letter must be right.
+    """
+    wanted = query.replace(" ", "")
+    if len(wanted) < 5:
+        return None
+    limit = 1 if len(wanted) < 8 else 2
+    words, size = title.split(), len(query.split())
+    best = None
+    # One word more or fewer too: "aldor" is written "Al-durr" (two words).
+    runs = (words[i:i + n] for n in (size - 1, size, size + 1) if n > 0
+            for i in range(len(words) - n + 1))
+    for run in runs:
+        found = "".join(run)
+        if found[:1] != wanted[:1] or abs(len(found) - len(wanted)) > limit:
+            continue
+        distance = levenshtein(wanted, found)
+        if distance <= limit and (best is None or distance < best):
+            best = distance
+    return best
+
+
 def _error(code: ErrorCode, message: str, field: str, value: Any) -> ErrorDetail:
     return ErrorDetail(code=code, message=message, field=field, details={field: value})
 
@@ -283,6 +319,9 @@ class SQLiteRecommendationService:
                            ) -> tuple[RestaurantRecord, ...]:
         """All restaurants whose normalized title contains the normalized name.
 
+        When none does, the name is taken as misspelled: the restaurants with the
+        smallest Levenshtein distance are returned (see ``typo_distance``).
+
         Several results mean several branches or similar names: the chatbot
         asks which one. Exact matches come first, then recommendable places,
         then places with more Google ratings.
@@ -304,6 +343,13 @@ class SQLiteRecommendationService:
             if query in title:
                 matches.append((title != query, -row["is_recommendable"],
                                 -(row["reviews_count"] or 0), row["title"], row["place_id"], row))
+        if not matches:
+            close = [(typo_distance(query, normalize_name(row["title"] or "")), row)
+                     for row in rows]
+            nearest = min((d for d, _ in close if d is not None), default=None)
+            matches = [(True, -row["is_recommendable"], -(row["reviews_count"] or 0),
+                        row["title"], row["place_id"], row)
+                       for d, row in close if d is not None and d == nearest]
         matches.sort(key=lambda m: m[:5])
         return tuple(self._restaurant(m[-1]) for m in matches)
 

@@ -36,7 +36,7 @@ The database is opened read-only and every call closes its connection.
 | `get_restaurant_reviews(place_id, limit=None)` | `tuple[ReviewRecord, ...]` | Written reviews first, newest first, then rating-only reviews. Each review carries its stars, `weak_label`, `human_label` (human text label only) and `predicted_sentiment` (from the sentiment module) separately. Known place without reviews → `()`. Unknown ID → `NotFoundError`. |
 | `get_supported_locations()` | `tuple[LocationOption, ...]` | `fifth_settlement`, `first_settlement`, `al_rehab`. |
 | `get_supported_cuisines(location_id=None)` | `tuple[CuisineOption, ...]` | Only cuisines with at least one recommendable restaurant (in that location), in taxonomy order. Unknown location → `UnsupportedIdentifierError`. |
-| `search_restaurants(name, location_id=None)` | `tuple[RestaurantRecord, ...]` | Every restaurant whose name contains the search text after normalization (case, accents, apostrophes, Arabic letter forms: أ/إ/آ → ا, ى → ي, ة → ه). Includes not-recommendable places. Several results = several branches or similar names: the chatbot asks which one. No match → `()`. Empty name → `InvalidInputError`. |
+| `search_restaurants(name, location_id=None)` | `tuple[RestaurantRecord, ...]` | Every restaurant whose name contains the search text after normalization (case, accents, apostrophes, Arabic letter forms: أ/إ/آ → ا, ى → ي, ة → ه). Includes not-recommendable places. Several results = several branches or similar names: the chatbot asks which one. If nothing contains it, the closest names by Levenshtein distance are returned (5-7 letters: one mistake; 8 or more: two; same first letter). No match → `()`. Empty name → `InvalidInputError`. |
 
 Filters:
 

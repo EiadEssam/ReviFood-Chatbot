@@ -50,7 +50,7 @@ _STRINGS: dict[str, tuple[str, str]] = {
     "in_data": ("{n} reviews in our data", "{n} ريفيو في الداتا عندنا"),
     "no_reviews": ("No reviews in our data", "مفيش ريفيوهات في الداتا عندنا"),
     "why": ("WHY THIS PICK?", "ليه المكان ده؟"),
-    "read": ("READ THE REAL REVIEWS", "اقرا الريفيوهات الحقيقية"),
+    "read": ("READ THE REVIEWS", "اقرا الريفيوهات"),
     "more_reviews": ("All reviews", "كل الريفيوهات"),
     "details": ("Details", "التفاصيل"),
     "compare": ("Compare", "قارن"),

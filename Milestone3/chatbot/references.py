@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 
 from ..contracts import NLUResult, RecommendationService, RestaurantRecord
+from ..recommendation.service import normalize_name, typo_distance
 from .catalog import Catalog
 from .nlu.cues import Cues
 from .nlu.lexicon import BRAND_SPELLINGS, FILLERS
@@ -61,6 +62,7 @@ class ReferenceResolver:
             r
             for r in found.records
             if same_name(name, r.title) or same_name(shorter, r.title)
+            or typo_distance(normalize_name(shorter), normalize_name(r.title)) is not None
         )
         if not kept:
             return Reference(unknown_name=name)
